@@ -1,6 +1,6 @@
 # Animation hub
 
-1,000 live interface animations to browse, star and copy.
+2,000 live interface animations to browse, star and copy.
 
 **Open it: https://larosa023.github.io/animation-hub/**
 
