@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Animation hub</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4f57'/%3E%3Cpath d='M6 20a10 10 0 0 1 20 0z' fill='%23ff9d5c'/%3E%3Cpath d='M4 22h24M8 26h16' stroke='%23d9fff5' stroke-width='2'/%3E%3C/svg%3E">
-<meta name="description" content="2,000 live interface animations to browse, star and copy.">
+<meta name="description" content="5,000 live interface animations to browse, star and copy.">
 <meta name="theme-color" content="#0b4f57">
-<meta property="og:title" content="Animation hub"><meta property="og:description" content="2,000 live interface animations to browse, star and copy.">
+<meta property="og:title" content="Animation hub"><meta property="og:description" content="5,000 live interface animations to browse, star and copy.">
 <meta name="claude:search" content="A browsable library of ready-made interface animations for apps: shared app moments, signature app scenes, loaders, progress, buttons, feedback, entrances, text effects, backgrounds, icons, menus, page transitions, charts, overlays and splash screens. Each one plays live in a wall of flat color tiles, and a person can watch a rotating live showcase in the header, search, filter by app, change speed and accent, star favorites, add notes and copy the code. Also known as a motion library, UI animation gallery or component showcase.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap">
@@ -150,14 +150,17 @@ function loop(box,speed,draw){
   id=requestAnimationFrame(frame);return()=>cancelAnimationFrame(id)}
 
 const CATS={ // b = ground, f = foreground, a = accent
- 'Every app':{b:'#ff9d5c',f:'#3a1404',a:'#4b2fd0'},'App kits':{b:'#26415a',f:'#f4fbff',a:'#ffe766'},
+ 'Every app':{b:'#ff9d5c',f:'#3a1404',a:'#4b2fd0'},
  'App scenes':{b:'#7cc8f5',f:'#0b2440',a:'#d0275f'},
  Icons:{b:'#1fb5a8',f:'#04302d',a:'#fff6d8'},Menus:{b:'#2447d8',f:'#ffffff',a:'#ffc2d6'},Transitions:{b:'#4a1226',f:'#ffe3ea',a:'#ff6f61'},Charts:{b:'#f1c1fa',f:'#3b0a45',a:'#c2185b'},
  Loading:{b:'#ff6b4a',f:'#2b0b12',a:'#fff1d6'},Progress:{b:'#ffd45c',f:'#2a1a3e',a:'#d92645'},
  Buttons:{b:'#bfaeff',f:'#22114a',a:'#d63a16'},Feedback:{b:'#ffb8ca',f:'#4a0b26',a:'#cc123b'},
  Entrances:{b:'#2e2a8f',f:'#ffffff',a:'#ff9dbb'},Text:{b:'#ffffff',f:'#1c1530',a:'#ff4d2e'},
  Backgrounds:{b:'#0b4f57',f:'#d9fff5',a:'#ff9d5c'},Overlays:{b:'#1c1530',f:'#e8e2ff',a:'#5ef0c4'},
- Splash:{b:'#c9203f',f:'#ffffff',a:'#ffd45c'}};
+ Splash:{b:'#c9203f',f:'#ffffff',a:'#ffd45c'},
+ Toggles:{b:'#c6f0d3',f:'#0d3b23',a:'#e0487a'},Tabs:{b:'#3a2417',f:'#ffe9d2',a:'#ffa552'},Lists:{b:'#dfe6ff',f:'#1f2f6b',a:'#ff5c5c'},Toasts:{b:'#ff8fb1',f:'#3d0620',a:'#7a1fd1'},
+ Covers:{b:'#263238',f:'#e6f2f0',a:'#f2a541'},Numbers:{b:'#f7e36a',f:'#2f2a05',a:'#1f7a8c'},Fields:{b:'#d9f2f7',f:'#0b3a47',a:'#d9480f'},Themes:{b:'#8f7bea',f:'#ffffff',a:'#ff7a59'},Dialogs:{b:'#f3ede4',f:'#33261a',a:'#2f9e76'},
+ 'App kits':{b:'#26415a',f:'#f4fbff',a:'#ffe766'},'App actions':{b:'#3b1f5b',f:'#f8f0ff',a:'#ffb03a'},'App lists':{b:'#14463c',f:'#eafff8',a:'#ffd45c'},'App messages':{b:'#5a1f2e',f:'#fff0f2',a:'#ffc2d6'},'App screens':{b:'#1f2d5a',f:'#eef2ff',a:'#7ee0c0'},'App stats':{b:'#4a3410',f:'#fff7e2',a:'#ffb547'}};
 
 /* ---- The library. i id, n name, c type, u good for, h html, s css, j script(box,speed)
    re: one-shot, replayed every N s in the gallery. auto: gallery clicks [data-go] every N s. act: hint ---- */
@@ -2700,9 +2703,11 @@ Keyboard shortcuts light|J, K and L|40,60,50,50,12 w:J hit.3;95,60,50,50,12 a:K 
 /* ---- Batch 7: a motion kit for every app ----
    Line: app | ground | ink | accent | enter timing | enter keyframes | idle timing keyframes | idle timing | radius | 4 icons | button | alert | empty | done | problem | list
    Every kit runs the same 12 moments, moved by that app's own enter and idle motion. */
+const KK={};
 const appKits=src=>{for(const l of src.trim().split('\n')){const [A,b,f,a,et,ek,ik,it,r,ic,btn,al,em,dn,pr,li]=l.split('|'),I=ic.split(' '),[t1,t2]=al.split('~'),L=li.split(',');
  const lum=h=>[1,3,5].reduce((s,i,n)=>{const v=parseInt(h.substr(i,2),16)/255;return s+[.2126,.7152,.0722][n]*(v<=.03928?v/12.92:((v+.055)/1.055)**2.4)},0),on=1.05/(lum(a)+.05)>4?'#fff':'#14100c',R=Math.min(+r,20),g=k=>`<svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`,chip=(k,c='')=>`<span class="ch ${c}">${g(k)}</span>`;
  const base=`svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.ch{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:${Math.min(+r,17)}px;background:var(--a);color:${on}}.en{animation:en ${et} var(--d,0s) both}.id{animation:id ${it} infinite}.pn{background:color-mix(in srgb,var(--f) 11%,var(--b));border-radius:${R}px}.bt{border:0;font-family:inherit;font-weight:700;font-size:14px;padding:10px 18px;border-radius:${Math.min(+r,20)}px;background:var(--a);color:${on}}b{font-weight:700}small{font-size:12px;opacity:.72;display:block}p{margin:0}@keyframes en{${ek}}@keyframes id{${ik}}`;
+ KK[A]={I,L,g,on,r,b,f,a,btn,t1,t2,dn,pr,et,base};
  const add=(k,u,h,s,x={})=>LIB.push({i:'k-'+A.toLowerCase()+'-'+k.replace(/ /g,'-'),n:A+' '+k,u,h,s:base+s,c:'App kits',p:[A],v:7,k:{b,f,a},re:3.6,...x});
  const d=n=>`style="--d:${n.toFixed(2)}s"`,click=(box)=>{const w=box.querySelector('[data-go]');w.onclick=()=>{const n=((+w.dataset.on||0)+1)%(+w.dataset.max||2);w.dataset.on=n;w.querySelectorAll('.en').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''})}};
  add('splash','The app starting up',`<div class="sp">${`<div class="en">${chip(I[0],'id')}</div>`}<h3>${[...A].map((c,n)=>`<i class="en" ${d(.25+n*.05)}>${c}</i>`).join('')}</h3></div>`,`.sp{display:grid;justify-items:center;gap:14px}.ch{width:72px;height:72px;border-radius:${Math.min(+r,36)}px}.id{animation-delay:1.4s}h3{margin:0;font-size:26px;letter-spacing:.01em;display:flex}i{font-style:normal;display:block}`);
@@ -2763,6 +2768,779 @@ Tide|#0d1b24|#e9f7fb|#3cc3d9|.9s cubic-bezier(.3,.8,.3,1)|from{transform:transla
 Tonely|#191420|#f7f0fb|#d77bff|.65s cubic-bezier(.3,.7,.3,1)|0%{transform:translateY(20px) scaleY(1.4);opacity:0}40%{transform:translateY(-8px) scaleY(.9);opacity:1}70%{transform:translateY(3px)}100%{transform:none}|0%,100%{transform:skewY(-5deg)}50%{transform:skewY(5deg)}|1.4s ease-in-out|16|ear vol note list|Apply EQ|Tuning on~Bass +4 dB|Flat as can be|Preset saved|Wrong output|Bass boost,Vocal,Night
 Watchwell|#1c1115|#fdf0f2|#ff5c6c|.6s cubic-bezier(.2,.9,.2,1)|from{transform:scale(.86) translateY(16px);opacity:0;filter:saturate(0)}|50%{transform:scale(1.13)}|1.2s cubic-bezier(.4,0,.2,1)|13|play clock list vol|Play|Up next~In 5 seconds|Queue is empty|Saved for later|Video removed|Watch later,Subscriptions,History
 `);
+/* ---- Batch 8: 55 more moments per app ----
+   voc line: app | leave keyframes | react keyframes | stat | stat 2 | search | 4 chips | question~yes | rename from~to | busy~ready */
+const appMoments=src=>{for(const l of src.trim().split('\n')){const [A,ex,hi,s1,s2,sq,ch,qq,rn,st]=l.split('|'),K=KK[A],{I,L,g,on,r,a,b,f,btn,t1,t2,dn,pr,et}=K,C=ch.split(','),[v1,u1]=s1.split('~'),[v2,u2]=s2.split('~'),[q,yes]=qq.split('~'),[r1,r2]=rn.split('~'),[w1,w2]=st.split('~');
+ const X=n=>Math.min(+r,n),D=n=>`style="--d:${+n.toFixed(2)}s"`,m=(n,c=100)=>`color-mix(in srgb,var(--f) ${n}%,var(--b))`;
+ const cs=K.base+`.ex{animation:ex .42s var(--d,0s) ease-in both}@keyframes ex{${ex}}.hi{animation:hi .45s var(--d,0s) ease-in-out}@keyframes hi{${hi}}.go{animation:go .16s var(--d) both}@keyframes go{to{opacity:0}}.in{animation:fi .2s var(--d) both}@keyframes fi{from{opacity:0}}.c{display:grid;gap:7px;width:212px;position:relative}.r{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;font-size:14px;border-radius:${X(14)}px;background:${m(12)}}.r svg{width:19px;height:19px;flex:none}.f{flex:1;white-space:nowrap;overflow:hidden}.ac{background:var(--a);color:${on}}.k{display:grid}.k>*{grid-area:1/1}.w{position:relative;width:212px;height:142px;overflow:hidden;border-radius:${X(16)}px;background:${m(11)}}.t{padding:7px 12px;font-size:13px;font-weight:700;border-radius:${X(14)}px;background:${m(15)};white-space:nowrap}.t.ac{background:var(--a)}h4{margin:0;font-size:34px;line-height:1;letter-spacing:-.02em;display:flex}h4 i{font-style:normal;display:block}`;
+ const R=(i,x='',c='',s='')=>`<div class="r ${c}" ${s}>${g(I[i])}<b class="f">${L[i]||C[3]}</b>${x}</div>`,num=(v,n=0)=>`<h4>${[...v].map((c,k)=>`<i class="en" ${D(n+k*.07)}>${c}</i>`).join('')}</h4>`,ck=g('check'),rep=(n,fn)=>[...Array(n).keys()].map(fn).join('');
+ const add=(c,k,u,h,s='',re=3.4)=>LIB.push({i:'k-'+A.toLowerCase()+'-'+k.replace(/ /g,'-'),n:A+' '+k,u,h,s:cs+s,c:'App '+c,p:[A],v:8,k:{b,f,a},re});
+ let c='actions';
+ add(c,'press','A main button answering a click',`<div class="bt z hi" ${D(.5)}>${btn}<u></u></div>`,`.z{position:relative;overflow:hidden;font-size:18px;padding:16px 28px}u{position:absolute;left:30%;top:45%;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;animation:rp .7s .5s ease-out both}@keyframes rp{from{transform:scale(0);opacity:.45}to{transform:scale(18);opacity:0}}`,2.4);
+ add(c,'hold to confirm','Making a big action deliberate',`<div class="bt z k"><u></u><b class="go" ${D(1.6)}>Hold to ${yes.toLowerCase()}</b><b class="en" ${D(1.7)}>${dn}</b></div>`,`.z{position:relative;overflow:hidden;font-size:16px;padding:15px 26px;background:${m(16)};color:var(--f);text-align:center}.z u{grid-area:auto}.z b{position:relative}.z b+b{color:${on}}u{position:absolute;inset:0;background:var(--a);transform-origin:0;animation:hf 1.3s .3s linear both}@keyframes hf{from{transform:scaleX(0)}}`);
+ add(c,'undo','Taking something back after removing it',`<div class="c">${R(0)}<div class="k"><div class="ex" ${D(.4)}>${R(1)}</div><div class="en" ${D(2.3)}>${R(1)}</div></div><div class="r ac en" ${D(.8)}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" pathLength="1"/></svg><b class="f">Removed</b><b class="hi" ${D(2.1)}>Undo</b></div></div>`,`circle{stroke-dasharray:1;animation:cd 3s .8s linear both}@keyframes cd{to{stroke-dashoffset:1}}`,4);
+ add(c,'copy','Copying something, then a tick',`<div class="t z"><b>${r2}</b><span class="ch k"><i class="ex" ${D(.6)}>${g('copy')}</i><i class="en" ${D(.95)}>${ck}</i></span></div>`,`.z{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 18px;font-size:16px}.ch i{display:grid;place-items:center;width:34px}`,2.8);
+ add(c,'rename','Giving something a new name',`<div class="r z">${g(I[0])}<div class="k f"><b class="ex" ${D(.6)}>${r1}</b><b class="en" ${D(1.1)}>${r2}</b></div><u></u></div>`,`.z{width:212px;height:50px;box-shadow:inset 0 0 0 2px var(--a);font-size:16px}u{width:2px;height:22px;background:var(--a);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}`,3);
+ add(c,'delete','A row leaving and the rest closing up',`<div class="c">${R(0)}${R(1,'','ex',D(.6))}${R(2,'','up')}${R(3,'','up')}</div>`,`.up{animation:up .4s 1s cubic-bezier(.3,1.2,.4,1) both}@keyframes up{to{transform:translateY(-45px)}}`,2.8);
+ add(c,'drag and drop','Dropping something where it belongs',`<div class="z"><span class="sl hi" ${D(1.25)}></span><span class="ch dr">${g(I[1])}</span></div>`,`.z{position:relative;width:204px;height:80px}.ch{position:absolute;left:0;top:12px;width:56px;height:56px;animation:dr 1s .3s cubic-bezier(.5,0,.2,1) both}.sl{position:absolute;right:0;top:4px;width:72px;height:72px;border:3px dashed ${m(45)};border-radius:${X(20)}px}@keyframes dr{0%{transform:none}20%{transform:translateY(-8px) scale(1.1)}80%{transform:translate(140px,-8px) scale(1.1)}100%{transform:translate(140px,0)}}`,2.8);
+ add(c,'action menu','More choices from one button',`<div class="z"><div class="t ac hi" ${D(.3)}>${btn}</div>${rep(3,n=>`<div class="r en" ${D(.5+n*.09)}>${g(I[n+1])}<b class="f">${C[n]}</b></div>`)}</div>`,`.z{display:grid;gap:6px;width:150px}.t{text-align:center;padding:10px}.r{height:32px}`,3);
+ add(c,'confirm','Asking first, then doing it',`<div class="ex" ${D(2)}><div class="w en z"><b>${q}</b><div><span class="t">Cancel</span><span class="t ac hi" ${D(1.4)}>${yes}</span></div></div></div>`,`.z{height:auto;padding:22px 18px 16px;display:grid;gap:20px;text-align:center;font-size:16px}.z div{display:flex;gap:8px;justify-content:center}`,3);
+ add(c,'select several','Ticking rows and seeing the total',`<div class="c">${rep(3,n=>R(n,`<i class="bx"><i class="en" ${D(.3+n*.25)}>${ck}</i></i>`))}<div class="r ac en" ${D(1.2)}><b class="f">3 selected</b>${g('trash')}</div></div>`,`.bx{width:20px;height:20px;border-radius:${X(6)}px;box-shadow:inset 0 0 0 2px ${m(45)}}.bx i{display:grid;place-items:center;width:20px;height:20px;border-radius:inherit;background:var(--a);color:${on}}.bx svg{width:14px;height:14px}`);
+ add(c,'shortcut','Keys pressed, and the action answering',`<div class="z"><p><b class="kc hi" ${D(.3)}>Ctrl</b><b class="kc hi" ${D(.45)}>${btn[0]}</b></p><div class="t ac en" ${D(.8)}>${btn}</div></div>`,`.z{display:grid;gap:20px;justify-items:center}p{display:flex;gap:8px}.kc{padding:12px 16px;border-radius:${X(10)}px;background:${m(18)};box-shadow:0 5px 0 ${m(32)};font-size:17px}.t{font-size:15px;padding:10px 18px}`,2.8);
+ c='lists';
+ add(c,'row added','Something new joining the list',`<div class="c">${R(0,'','ac en',D(.5))}${R(1,'','dn')}${R(2,'','dn')}</div>`,`.dn{animation:dn .4s .25s cubic-bezier(.3,1.2,.4,1) both}@keyframes dn{from{transform:translateY(-45px)}}`,2.6);
+ add(c,'reorder','Dragging a row up the list',`<div class="c">${R(0,'','d1')}${R(1,'','d1')}${R(2,g('list'),'ac u2')}</div>`,`.d1{animation:d1 .45s .7s cubic-bezier(.3,1.2,.4,1) both}@keyframes d1{to{transform:translateY(45px)}}.u2{animation:u2 .9s .3s cubic-bezier(.4,0,.2,1) both}@keyframes u2{20%{transform:scale(1.04)}80%{transform:translateY(-90px) scale(1.04)}100%{transform:translateY(-90px)}}`,2.8);
+ add(c,'filter chips','Narrowing to one kind',`<div class="c"><p>${C.slice(0,3).map((x,n)=>`<span class="${n==1?'hi':''}" ${D(.4)}><i class="t ${n==1?'cc':''}">${x}</i></span>`).join('')}</p>${R(0,'','ex',D(.7))}${R(1,'','u1')}${R(2,'','ex',D(.8))}</div>`,`p{display:flex;gap:6px}.t{display:block;padding:6px 10px;font-size:12px;font-style:normal}.cc{animation:cc .2s .5s both}@keyframes cc{to{background:var(--a);color:${on}}}.u1{animation:u1 .4s 1.15s cubic-bezier(.3,1.3,.4,1) both}@keyframes u1{to{transform:translateY(-45px)}}`,3);
+ add(c,'sort','Rows trading places by size',`<div class="c">${[[0,35,2],[1,90,-1],[2,60,-1]].map(([n,w,t],k)=>`<div class="r" style="--y:${t*45}px;animation:so .55s ${.5+k*.08}s cubic-bezier(.5,0,.2,1) both">${g(I[n])}<b class="f">${L[n]}</b><i style="width:${w*.55}px"></i></div>`).join('')}</div>`,`.r i{height:8px;border-radius:${X(4)}px;background:var(--a)}@keyframes so{to{transform:translateY(var(--y))}}`,2.6);
+ add(c,'search','Typing and results arriving',`<div class="c"><div class="r z">${g('find')}<b class="ty">${sq}</b></div>${rep(3,n=>R(n,'','en'+(n?'':' ac'),D(1+n*.1)))}</div>`,`.z{box-shadow:inset 0 0 0 2px ${m(38)}}.ty{white-space:nowrap;animation:ty .8s .2s steps(${sq.length}) both}@keyframes ty{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}`);
+ add(c,'group opens','A section unfolding',`<div class="c"><div class="r ac"><i class="cv">${g('right')}</i><b class="f">${C[0]}</b><small>3</small></div>${rep(3,n=>R(n,'','s en',D(.45+n*.1)))}</div>`,`.cv{display:grid;animation:cv .3s .3s both}@keyframes cv{to{transform:rotate(90deg)}}.s{margin-left:20px;height:32px}`,2.8);
+ add(c,'swipe row','Sliding a row to reach its action',`<div class="c">${R(0)}<div class="k"><div class="r ac z">${g('trash')}</div>${R(1,'','sw')}</div>${R(2)}</div>`,`.z{justify-content:flex-end}.sw{background:${m(12)};animation:sw 2.2s .4s cubic-bezier(.4,0,.2,1) both}@keyframes sw{25%,60%{transform:translateX(-48px)}100%{transform:none}}`,3);
+ add(c,'pin to top','Keeping a row first',`<div class="c">${R(0,'','d1')}${R(1,'','d1')}${R(2,`<i class="en" ${D(1.1)}>${g('pin')}</i>`,'u2')}</div>`,`.r i{display:grid;color:var(--a)}.d1{animation:d1 .4s .45s cubic-bezier(.3,1.2,.4,1) both}@keyframes d1{to{transform:translateY(45px)}}.u2{animation:u2 .6s .4s cubic-bezier(.3,1.2,.4,1) both}@keyframes u2{to{transform:translateY(-90px);box-shadow:inset 0 0 0 2px var(--a)}}`,2.8);
+ add(c,'load more','Grey rows turning into real ones',`<div class="c">${rep(3,n=>`<div class="k"><div class="sk ex" ${D(1.1+n*.12)}><u></u></div>${R(n,'','en',D(1.4+n*.12))}</div>`)}</div>`,`.sk{height:38px;overflow:hidden;border-radius:${X(14)}px;background:${m(9)}}.sk u{display:block;height:100%;background:linear-gradient(90deg,transparent,${m(20)},transparent);animation:sh 1s linear infinite}@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}`);
+ add(c,'grid to list','Switching how things are laid out',`<div class="z">${rep(4,n=>`<i class="${n?'':'ac'}" style="--n:${n};--x:${n%2*106}px;--y:${(n>>1)*70}px"></i>`)}</div>`,`.z{position:relative;width:206px;height:134px}.z i{position:absolute;left:0;top:0;background:${m(18)};border-radius:${X(14)}px;animation:gl 3.2s cubic-bezier(.6,0,.2,1) calc(var(--n)*.05s) both}.z .ac{background:var(--a)}@keyframes gl{0%,20%,95%,100%{width:100px;height:64px;transform:translate(var(--x),var(--y))}40%,75%{width:206px;height:28px;transform:translateY(calc(var(--n)*35px))}}`,3.5);
+ add(c,'mark as read','New dots clearing one by one',`<div class="c">${rep(3,n=>R(n,`<i class="ex" ${D(.7+n*.2)}></i>`))}</div>`,`.r i{width:12px;height:12px;border-radius:${X(6)}px;background:var(--a)}`,2.6);
+ c='messages';
+ add(c,'toast stack','Several alerts at once',`<div class="z">${rep(3,n=>`<div class="r en ${n==2?'ac':''}" style="--d:${.2+n*.45}s;top:${n*20}px;left:${10-n*5}px;right:${10-n*5}px"><span class="${n<2?'go':''}" ${D(.45+n*.45)}>${g(I[n])}<b>${[dn,w2,t1][n]}</b></span></div>`)}</div>`,`.z{position:relative;width:212px;height:84px}.r span{display:flex;align-items:center;gap:10px}.r{position:absolute;height:44px;box-shadow:0 -2px 0 2px var(--b)}`);
+ add(c,'banner','A message across the top',`<div class="w"><div class="bn ac en" ${D(.4)}><b>${t1}</b></div>${rep(3,n=>`<u style="width:${[70,86,54][n]}%"></u>`)}</div>`,`.bn{position:absolute;inset:0 0 auto;padding:12px 14px;font-size:14px}.w u{display:block;height:13px;margin:12px 14px;border-radius:${X(6)}px;background:${m(24)};animation:pd .45s .4s cubic-bezier(.2,.9,.2,1) both}@keyframes pd{to{transform:translateY(44px)}}`,3);
+ add(c,'update ready','A new version, one press away',`<div class="k z"><div class="ex" ${D(1.5)}><div class="t ac en" ${D(.2)}>${g('down')}Update to 2.0</div></div><div class="t in" ${D(1.8)}><i class="sp">${g('redo')}</i>Restarting</div></div>`,`.z{place-items:center}.t{display:flex;align-items:center;gap:9px;font-size:16px;padding:13px 20px}.t svg{width:20px;height:20px}.sp{display:grid;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}`,3.4);
+ add(c,'offline and back','Losing the connection, then getting it back',`<div class="k z"><div class="ex" ${D(1.7)}><div class="r en" ${D(.2)}>${g('wifi')}<b>Offline</b></div></div><div class="r ac en" ${D(2.1)}>${g('wifi')}<b>Back online</b></div></div>`,`.z{place-items:center}.r{height:46px;padding:0 20px;font-size:16px}.ex .r svg{animation:bk .9s steps(1) infinite}@keyframes bk{50%{opacity:.25}}`,3.8);
+ add(c,'tooltip','A short hint over an icon',`<div class="z"><div class="t en" ${D(.6)}>${btn}</div><span class="ch hi" ${D(.4)}>${g(I[0])}</span></div>`,`.z{display:grid;gap:14px;justify-items:center}.t{position:relative;background:var(--f);color:var(--b);font-size:14px}.t::after{content:"";position:absolute;left:50%;bottom:-5px;width:11px;height:11px;margin-left:-5px;background:inherit;transform:rotate(45deg)}.ch{width:52px;height:52px}`,2.6);
+ add(c,'badge count','A number climbing on an icon',`<div class="z"><span class="ch hi" ${D(1)}>${g(I[0])}</span><div class="bd k"><b class="ex" ${D(.8)}>2</b><b class="en" ${D(1.05)}>3</b></div></div>`,`.z{position:relative}.ch{width:78px;height:78px;border-radius:${X(24)}px;background:${m(20)};color:var(--f)}.bd{position:absolute;right:-12px;top:-12px;width:36px;height:36px;place-items:center;border-radius:${X(18)}px;background:var(--a);color:${on};font-size:18px;overflow:hidden}`,2.6);
+ add(c,'what’s new','Release notes after an update',`<div class="w z en"><b class="en" ${D(.15)}>What’s new</b>${rep(3,n=>`<p class="en" ${D(.35+n*.12)}>${g(I[n+1])}<span>${C[n]}</span></p>`)}</div>`,`.z{height:auto;padding:16px 18px;display:grid;gap:11px}.z>b{font-size:18px}.z p{display:flex;gap:10px;align-items:center;font-size:14px}.z svg{width:19px;height:19px;color:var(--a)}`,3.2);
+ add(c,'bottom sheet','A choice sliding over the screen',`<div class="w"><div class="dm"></div><div class="sh"><b>${q}</b><p><span class="t en" ${D(.7)}>Not now</span><span class="t ac en" ${D(.8)}>${yes}</span></p></div></div>`,`.dm{position:absolute;inset:0;background:#0007;animation:fi .3s .3s both}.sh{position:absolute;inset:auto 0 0;padding:16px 14px;display:grid;gap:13px;text-align:center;font-size:14px;background:${m(20)};border-radius:${X(16)}px ${X(16)}px 0 0;animation:su .5s .35s cubic-bezier(.2,1,.3,1) both}@keyframes su{from{transform:translateY(100%)}}p{display:flex;gap:8px;justify-content:center}`,3);
+ add(c,'milestone','A little celebration',`<div class="z"><i class="ry"></i><span class="ch en">${g('trophy')}</span><b class="en" ${D(.35)}>${v1} ${u1}</b></div>`,`.z{display:grid;justify-items:center;gap:16px;position:relative}.ch{width:70px;height:70px;border-radius:${X(35)}px;z-index:1}.z b{font-size:17px;z-index:1}.ry{position:absolute;top:-35px;width:140px;height:140px;border-radius:50%;background:repeating-conic-gradient(${m(17)} 0 15deg,transparent 0 30deg);animation:ry 9s linear infinite,fi .4s .3s both}@keyframes ry{to{transform:rotate(1turn)}}`,3.4);
+ add(c,'reminder','A nudge you can put off',`<div class="w z en"><div><span class="ch hi" ${D(.6)}>${g('bell')}</span><b>${L[0]}</b></div><p>${['5 min','1 hour','Later'].map((x,n)=>`<span class="t en ${n==1?'ac':''}" ${D(.8+n*.1)}>${x}</span>`).join('')}</p></div>`,`.z{height:auto;padding:16px 14px;display:grid;gap:14px}.z div{display:flex;gap:12px;align-items:center;font-size:16px}p{display:flex;gap:6px}.t{padding:7px 10px;font-size:12px}`,3.2);
+ add(c,'field error','A wrong entry, then a right one',`<div class="z"><div class="r"><div class="k f"><b class="ex" ${D(1.6)}>${r1}</b><b class="en" ${D(1.9)}>${r2}</b></div><i class="en" ${D(2.2)}>${ck}</i></div><small class="k"><i class="ex" ${D(1.6)}><i class="en" ${D(.6)}>Name already used</i></i><i class="en ok" ${D(2.2)}>Looks good</i></small></div>`,`.z{width:204px;display:grid;gap:9px}.r{height:46px;font-size:15px;animation:se .4s .4s linear,bc .01s 1.9s both}@keyframes se{20%,60%{transform:translateX(-7px);box-shadow:inset 0 0 0 2px #e03131}40%,80%{transform:translateX(7px);box-shadow:inset 0 0 0 2px #e03131}}@keyframes bc{from{box-shadow:inset 0 0 0 2px #e03131}to{box-shadow:inset 0 0 0 2px var(--a)}}i{font-style:normal;display:block}small{opacity:1;font-size:13px}.ok{color:var(--a)}`,3.6);
+ c='screens';
+ add(c,'theme change','New colors spreading over the window',`<div class="w"><div class="s1"><b>${A}</b><u></u><u></u><i></i></div><div class="s1 s2"><b>${A}</b><u></u><u></u><i></i></div></div>`,`.s1{position:absolute;inset:0;padding:16px;font-size:16px}.s1 u{display:block;width:70%;height:12px;margin-top:12px;border-radius:${X(6)}px;background:currentColor;opacity:.25}.s1 u+u{width:48%}.s1 i{position:absolute;right:16px;bottom:16px;width:58px;height:28px;border-radius:${X(12)}px;background:var(--a)}.s2{background:var(--a);color:${on};animation:tw .8s .6s cubic-bezier(.6,0,.2,1) both}.s2 i{background:currentColor}@keyframes tw{from{clip-path:circle(0 at 168px 112px)}to{clip-path:circle(240px at 168px 112px)}}`,2.8);
+ add(c,'sidebar tuck','The side menu shrinking to icons',`<div class="w z"><nav>${rep(4,n=>`<span ${n?'':'class="ac"'}>${g(I[n])}<b>${L[n]||C[3]}</b></span>`)}</nav><main>${rep(2,n=>`<u></u>`)}</main></div>`,`.z{display:flex}nav{width:112px;padding:9px;display:grid;gap:5px;align-content:start;overflow:hidden;animation:nv 3s .4s cubic-bezier(.6,0,.2,1) both}nav span{display:flex;gap:9px;align-items:center;height:27px;padding:0 8px;border-radius:${X(9)}px;font-size:12px;white-space:nowrap;overflow:hidden}nav svg{width:16px;height:16px;flex:none}@keyframes nv{0%,8%{width:112px}28%,72%{width:50px}92%,100%{width:112px}}main{flex:1;padding:10px 10px 10px 0;display:grid;gap:9px}main u{border-radius:${X(11)}px;background:${m(22)}}`,3.8);
+ add(c,'setting expands','More options under a switch',`<div class="c">${R(1,`<em><i></i></em>`)}<div class="r s en" ${D(.6)}><u></u></div><div class="r s en" ${D(.72)}><b class="f">${C[1]}</b><small>${C[2]}</small></div></div>`,`em{width:38px;height:22px;padding:3px;border-radius:${X(11)}px;background:${m(28)};animation:eb .2s .35s both}em i{display:block;width:16px;height:16px;border-radius:${X(8)}px;background:var(--f);animation:ek .3s .3s both}@keyframes eb{to{background:var(--a)}}@keyframes ek{to{transform:translateX(16px)}}.s{margin-left:18px}.s u{flex:1;height:7px;border-radius:${X(4)}px;background:linear-gradient(90deg,var(--a) 60%,${m(30)} 0)}`,2.8);
+ add(c,'tile to page','A tile growing into its own page',`<div class="z">${rep(6,n=>`<i></i>`)}<div class="pg"><b class="en" ${D(1)}>${L[0]}</b><u class="en" ${D(1.1)}></u><u class="en" ${D(1.2)}></u></div></div>`,`.z{position:relative;width:212px;height:142px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.z>i{border-radius:${X(12)}px;background:${m(18)}}.pg{position:absolute;background:var(--a);color:${on};border-radius:${X(14)}px;overflow:hidden;animation:pg 1s .4s cubic-bezier(.5,0,.1,1) both}@keyframes pg{0%{left:73px;top:0;width:66px;height:67px}60%,100%{left:0;top:0;width:212px;height:142px}}.pg b{display:block;margin:18px 18px 12px;font-size:18px;white-space:nowrap}.pg u{display:block;width:140px;height:11px;margin:9px 18px;border-radius:${X(6)}px;background:currentColor;opacity:.4}`,3);
+ add(c,'going back','Leaving a page for the one before',`<div class="k"><div class="c lo">${rep(3,n=>R(n,'','en',D(.75+n*.07)))}</div><div class="w ac ex z" ${D(.5)}><i class="hi" ${D(.25)}>${g('left')}</i><b>${L[1]}</b></div></div>`,`.lo{align-content:center}.z{background:var(--a);padding:14px;font-size:19px}.z i{display:block;width:26px;margin-bottom:46px}.z svg{width:26px;height:26px}`,2.6);
+ add(c,'tab content','Changing tabs, the page following',`<div class="w z"><p>${C.slice(0,3).map(x=>`<span>${x}</span>`).join('')}<i></i></p><div class="k"><section class="ex" ${D(.6)}><u></u><u></u></section><section class="en" ${D(.9)}>${num(v2,1)}<small>${u2}</small></section></div></div>`,`.z p{position:relative;display:flex;padding:0 6px}.z p span{width:66px;text-align:center;font-size:12px;font-weight:700;line-height:36px;white-space:nowrap}.z p i{position:absolute;left:6px;bottom:0;width:66px;height:3px;border-radius:2px;background:var(--a);animation:tb .4s .5s ${et.split('s ')[1]||'ease'} both}@keyframes tb{to{transform:translateX(66px)}}section{padding:18px 16px}section u{display:block;height:24px;margin-bottom:10px;border-radius:${X(8)}px;background:${m(22)}}section u+u{width:60%}`,3);
+ add(c,'split view','A second pane coming in',`<div class="w z"><div class="p1">${g(I[0])}</div><div class="p2 ac"><i class="en" ${D(.9)}>${g(I[1])}</i></div></div>`,`.z{background:none;display:flex;gap:0}.p1,.p2{display:grid;place-items:center;border-radius:${X(16)}px}.p1{flex:1;background:${m(14)}}.p2{width:102px;animation:p2 .6s .4s cubic-bezier(.3,1,.3,1) both;margin-left:8px;overflow:hidden}@keyframes p2{from{width:0;margin-left:0}}.z svg{width:36px;height:36px}`,2.8);
+ add(c,'full screen','A window filling the display',`<div class="ds"><div class="wd"><span></span><i>${g(I[0])}</i></div></div>`,`.ds{position:relative;width:216px;height:140px;border-radius:${X(12)}px;border:4px solid ${m(30)};overflow:hidden}.wd{position:absolute;background:${m(18)};border-radius:${X(9)}px;overflow:hidden;animation:fs 3.2s .3s cubic-bezier(.5,0,.1,1) both}@keyframes fs{0%,12%,92%,100%{left:50px;top:30px;width:106px;height:70px}30%,74%{left:0;top:0;width:208px;height:132px;border-radius:0}}.wd span{position:absolute;inset:0 0 auto;height:12px;background:var(--a)}.wd i{position:absolute;inset:12px 0 0;display:grid;place-items:center}.wd svg{width:32px;height:32px}`,3.7);
+ add(c,'mini mode','The window folding into a small pill',`<div class="z"><div class="bx"><span class="ch">${g(I[0])}</span><b>${w2}</b></div></div>`,`.z{display:grid;place-items:center;width:212px;height:140px}.bx{display:flex;align-items:center;gap:10px;overflow:hidden;background:${m(14)};animation:mm 3.4s .3s cubic-bezier(.6,0,.2,1) both;white-space:nowrap;font-size:14px;padding:9px}@keyframes mm{0%,12%,92%,100%{width:206px;height:134px;border-radius:${X(18)}px}32%,72%{width:158px;height:52px;border-radius:${X(26)}px}}`,3.9);
+ add(c,'first run','Welcome steps going by',`<div class="z"><div class="k">${rep(3,n=>`<div class="${n<2?'ex':''}" ${D(.9+n*1.2)}><div class="en st" ${D(n*1.2)}><span class="ch">${g(I[n])}</span><b>${C[n]}</b></div></div>`)}</div><p>${rep(3,n=>`<i></i>`)}<u></u></p></div>`,`.z{display:grid;gap:20px;justify-items:center}.st{display:grid;justify-items:center;gap:12px;width:200px;font-size:17px}.ch{width:62px;height:62px}p{position:relative;display:flex;gap:8px}p i{width:9px;height:9px;border-radius:${X(5)}px;background:${m(35)}}p u{position:absolute;left:0;width:9px;height:9px;border-radius:${X(5)}px;background:var(--a);animation:ds 2.6s .9s both}@keyframes ds{0%{transform:none}14%,46%{transform:translateX(17px)}60%,100%{transform:translateX(34px)}}`,4.4);
+ add(c,'close to tray','The window leaving, its icon staying',`<div class="z"><div class="w ex" ${D(.6)}><span></span><u></u><u></u></div><div class="tr">${rep(3,n=>`<i></i>`)}<b class="hi" ${D(1.05)}>${g(I[0])}</b></div></div>`,`.z{display:grid;gap:12px;width:212px}.w{height:96px}.w span{display:block;height:15px;background:var(--a)}.w u{display:block;height:11px;margin:12px 14px 0;border-radius:${X(6)}px;background:${m(26)}}.tr{display:flex;justify-content:flex-end;align-items:center;gap:8px;height:34px;padding:0 10px;background:${m(16)};border-radius:${X(10)}px}.tr i{width:14px;height:14px;border-radius:${X(5)}px;background:${m(38)}}.tr b{display:grid;place-items:center;width:24px;height:24px;border-radius:${X(8)}px;background:var(--a);color:${on}}.tr svg{width:15px;height:15px}`,2.8);
+ c='stats';
+ add(c,'number in','A headline number landing',`<div class="z">${num(v1,.1)}<small class="en" ${D(.6)}>${u1}</small></div>`,`.z{display:grid;justify-items:center;gap:8px}h4{font-size:60px;color:var(--a)}small{font-size:16px;opacity:.85}`,2.6);
+ add(c,'bars','Bars arriving, one standing out',`<div class="z">${[45,70,38,92,60,78].map((h,n)=>`<i class="en ${n==3?'ac':''}" style="--d:${(n*.09).toFixed(2)}s;height:${h}%"></i>`).join('')}</div>`,`.z{display:flex;align-items:flex-end;gap:9px;width:200px;height:128px;border-bottom:3px solid ${m(40)}}.z i{flex:1;background:${m(26)};border-radius:${X(7)}px ${X(7)}px 0 0}.z .ac{background:var(--a)}`,2.8);
+ add(c,'goal ring','A ring filling around a number',`<div class="z"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="q" cx="50" cy="50" r="42" pathLength="1"/></svg><div>${num(v2,.7)}<small class="en" ${D(1)}>${u2}</small></div></div>`,`.z{position:relative;width:138px;height:138px;display:grid;place-items:center}.z>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}circle{stroke:${m(20)};stroke-width:9;stroke-linecap:${+r<5?'butt':'round'}}.q{stroke:var(--a);stroke-dasharray:1;animation:q 1.2s .2s cubic-bezier(.4,0,.2,1) both}@keyframes q{from{stroke-dashoffset:1}to{stroke-dashoffset:.24}}.z div{display:grid;justify-items:center;gap:3px}h4{font-size:28px}small{font-size:11px}`,3);
+ add(c,'trend','A line drawing in to today',`<div class="z"><div>${num(v1)}<small>${u1}</small></div><svg viewBox="0 0 200 70"><path pathLength="1" d="M4 56L38 42L70 50L104 26L138 34L192 10"/><circle class="en" ${D(1.2)} cx="192" cy="10" r="6"/></svg></div>`,`.z{width:206px}.z div{display:flex;align-items:baseline;gap:9px}h4{font-size:30px}.z svg{width:100%;height:74px;margin-top:14px;overflow:visible;color:var(--a);stroke-width:5}path{stroke-dasharray:1;animation:q 1.1s .2s cubic-bezier(.4,0,.2,1) both}@keyframes q{from{stroke-dashoffset:1}}circle{fill:var(--f);stroke:none;transform-box:fill-box;transform-origin:center}`,3);
+ add(c,'compare','Two results head to head',`<div class="z">${[[L[0],88,'ac'],[L[1],61,'']].map(([t,w,k],n)=>`<div><b>${t}</b><span><i class="${k}" style="width:${w}%;animation-delay:${.2+n*.15}s"></i></span></div>`).join('')}<em class="t ac en" ${D(1.2)}>${L[0]} leads</em></div>`,`.z{display:grid;gap:13px;width:204px;justify-items:start}.z div{width:100%;font-size:13px}.z span{display:block;height:18px;margin-top:6px;border-radius:${X(9)}px;background:${m(14)};overflow:hidden}.z span i{display:block;height:100%;border-radius:inherit;background:${m(48)};transform-origin:0;animation:gx 1s cubic-bezier(.3,.9,.2,1) both}.z span .ac{background:var(--a)}@keyframes gx{from{transform:scaleX(0)}}em{font-style:normal}`,3);
+ add(c,'goal reached','Passing the line you set',`<div class="z"><b>${u1[0].toUpperCase()+u1.slice(1)}</b><div class="tk"><u></u><i class="hi" ${D(1.15)}>${g('star')}</i></div><small class="en" ${D(1.4)}>Goal reached</small></div>`,`.z{display:grid;gap:18px;width:204px;font-size:15px}.tk{position:relative;height:18px;border-radius:${X(9)}px;background:${m(16)}}.tk u{display:block;height:100%;border-radius:inherit;background:var(--a);animation:gw 1.3s .2s cubic-bezier(.4,0,.2,1) both}@keyframes gw{from{width:0}to{width:100%}}.tk i{position:absolute;left:72%;top:-9px;width:36px;height:36px;display:grid;place-items:center;border-radius:${X(18)}px;background:var(--f);color:var(--b)}small{font-size:14px;font-weight:700;opacity:1;color:var(--a)}`,3);
+ add(c,'activity grid','Busy days lighting up',`<div class="z">${rep(28,n=>`<i class="en" style="--d:${((n%7)*.05+(n/7|0)*.08).toFixed(2)}s;--o:${[14,30,60,100][(n*7+A.length*3+(n*n)%5)%4]}%"></i>`)}</div>`,`.z{display:grid;grid-template-columns:repeat(7,24px);gap:6px}.z i{height:24px;border-radius:${X(7)}px;background:color-mix(in srgb,var(--a) var(--o),${m(12)})}`,3);
+ add(c,'live status','Working on it, then ready',`<div class="z"><i class="dt"></i><div class="k"><b class="ex" ${D(1.4)}>${w1}</b><b class="en" ${D(1.7)}>${w2}</b></div></div>`,`.z{display:flex;align-items:center;gap:14px;padding:16px 24px;font-size:19px;border-radius:${X(28)}px;background:${m(13)}}.dt{width:16px;height:16px;border-radius:${X(8)}px;background:${m(45)};animation:db .5s 0s ease-in-out 3 alternate,dg .01s 1.7s both,dp 1.4s 1.7s ease-out infinite}@keyframes db{to{transform:scale(.6)}}@keyframes dg{to{background:var(--a)}}@keyframes dp{from{box-shadow:0 0 0 0 var(--a)}to{box-shadow:0 0 0 14px transparent}}`,4);
+ add(c,'gauge','A needle finding its place',`<div class="z"><svg viewBox="0 0 120 70"><path d="M12 62a48 48 0 0 1 96 0"/><path class="q" pathLength="1" d="M12 62a48 48 0 0 1 96 0"/><path class="nd" d="M60 62V26"/></svg><div>${num(v2,.5)}<small>${u2}</small></div></div>`,`.z{display:grid;justify-items:center;gap:8px}.z svg{width:170px;height:99px;overflow:visible;stroke-width:9}path{stroke:${m(20)};stroke-linecap:${+r<5?'butt':'round'}}.q{stroke:var(--a);stroke-dasharray:1;animation:q 1s .2s cubic-bezier(.3,1.2,.4,1) both}@keyframes q{from{stroke-dashoffset:1}to{stroke-dashoffset:.3}}.nd{stroke:var(--f);stroke-width:5;transform-origin:60px 62px;animation:nd 1s .2s cubic-bezier(.3,1.5,.4,1) both}@keyframes nd{from{transform:rotate(-90deg)}to{transform:rotate(36deg)}}.z div{display:flex;align-items:baseline;gap:7px}h4{font-size:24px}`,3);
+ add(c,'ranking','A climb up the order',`<div class="c">${[0,1,2].map(n=>`<div class="r ${n==2?'ac m2':'m1'}"><em class="k">${n==2?`<i class="ex" ${D(.6)}>3</i><i class="en" ${D(.95)}>1</i>`:`<i class="ex" ${D(.6)}>${n+1}</i><i class="en" ${D(.95)}>${n+2}</i>`}</em><b class="f">${L[n]}</b></div>`).join('')}</div>`,`em{width:18px;font-style:normal;font-weight:700}em i{font-style:normal}.m1{animation:m1 .45s .6s cubic-bezier(.3,1.2,.4,1) both}@keyframes m1{to{transform:translateY(45px)}}.m2{z-index:1;animation:m2 .7s .5s cubic-bezier(.3,1.2,.4,1) both}@keyframes m2{to{transform:translateY(-90px)}}`,2.8);
+ add(c,'split bar','What makes up the total',`<div class="z"><div class="br">${[46,28,16,10].map((w,n)=>`<i style="width:${w}%;--n:${n}"></i>`).join('')}</div>${C.map((x,n)=>`<p class="en" ${D(.7+n*.1)}><i style="--n:${n}"></i>${x}</p>`).join('')}</div>`,`.z{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:206px;font-size:13px}.br{grid-column:1/-1;display:flex;height:34px;border-radius:${X(12)}px;overflow:hidden;animation:br .9s .1s cubic-bezier(.4,0,.2,1) both}@keyframes br{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}.br i,p i{background:color-mix(in srgb,var(--a) calc(100% - var(--n)*24%),var(--f))}p{display:flex;align-items:center;gap:8px;white-space:nowrap}p i{width:13px;height:13px;border-radius:${X(5)}px}`,3)}};
+appMoments(`
+Amplite|to{transform:scaleY(0);opacity:0}|40%{transform:scaleY(1.18)}|128~songs played|42~hours|late night|Chill,Focus,Gym,Party|Clear the queue?~Clear|Mix 4~Road trip|Buffering~Playing
+Breaker|to{transform:translateY(30px);opacity:0}|30%{transform:translateY(5px)}60%{transform:translateY(-2px)}|17~apps stopped|900~MB freed|updater|Startup,Tasks,Services,All|Cut this app?~Cut|Group 1~Launchers|Tripping~Holding
+Caption|to{clip-path:inset(0 0 0 100%)}|50%{opacity:.4}|1,240~words today|98~% sure|dinner|Movies,Calls,Games,All|Clear the text?~Clear|Untitled~Team call|Listening~On screen
+Chassis|to{transform:perspective(500px) rotateX(90deg);opacity:0}|45%{transform:perspective(400px) rotateX(-22deg)}|540~watts|12~mm spare|quiet fan|CPU,Cooling,Case,Drives|Remove this part?~Remove|Build 2~White build|Checking fit~Fits
+Cinder|to{transform:translateY(-26px) scale(.8);filter:brightness(2.5);opacity:0}|40%{filter:brightness(1.7);transform:scale(1.06)}|312~hours played|48~games|space|Action,Racing,Puzzle,Co-op|Uninstall it?~Uninstall|Shelf 1~Backlog|Updating~Ready
+Downtime|to{transform:translateY(60px) rotate(20deg);opacity:0}|30%{transform:translateY(-12px) rotate(-5deg)}|36~games won|5~day streak|sudoku|Cards,Words,Numbers,Quick|Give up this one?~Give up|Player 1~Champ|Shuffling~Your move
+Drift|to{transform:translateX(80px) skewX(-16deg);opacity:0}|40%{transform:translateX(7px) skewX(-8deg)}|214~trackers blocked|12~tabs|weather|Work,Home,Shop,Read|Close 8 tabs?~Close|Space 2~Trip plans|Loading~Loaded
+Driftcord|to{transform:scale(.4) translate(40px,-20px);opacity:0}|30%{transform:rotate(-8deg) scale(1.08)}65%{transform:rotate(5deg)}|86~messages|4~in voice|clips|general,clips,music,memes|Leave the server?~Leave|new-channel~game-night|Connecting~Connected
+Ember|to{transform:scale(1.3);filter:blur(8px);opacity:0}|45%{filter:brightness(1.8);transform:scale(1.05)}|64~degrees|38~% fan|hot spot|CPU,GPU,Drives,Fans|Reset the graph?~Reset|Sensor 3~Front intake|Warming~Steady
+Faderly|to{transform:translateY(80%) scaleY(.2);opacity:0}|45%{transform:translateY(-9px)}|72~% volume|5~apps playing|browser|Game,Chat,Music,System|Mute everything?~Mute|Output 2~Headset|Switching~On headset
+Foyer|to{transform:perspective(600px) rotateY(85deg);transform-origin:100% 50%;opacity:0}|45%{transform:perspective(350px) rotateY(-26deg)}|24~apps pinned|3~folders|photos|Work,Games,Tools,Media|Unpin this app?~Unpin|New folder~Editing|Indexing~All found
+Fullcourt|0%{transform:none}30%{transform:translateY(-18px)}100%{transform:translateY(120px);opacity:0}|35%{transform:translateY(-14px) scaleY(1.05)}75%{transform:scaleY(.92)}|31~points|9~assists|Knicks|East,West,Live,Mine|Clear your picks?~Clear|My team~Knicks|Tip-off soon~Live
+Gridline|to{clip-path:inset(100% 0 0 0)}|50%{outline:2px dashed var(--a);outline-offset:4px}|4,820~square feet|36~doors|drywall|Walls,Doors,Floors,Roof|Delete this markup?~Delete|Condition 7~8 ft wall|Measuring~Counted
+Halo|to{transform:scale(1.4);opacity:0}|0%{box-shadow:0 0 0 0 var(--a)}100%{box-shadow:0 0 0 14px transparent}|1600~DPI|84~% battery|side button|Office,FPS,Editing,Slow|Reset the mouse?~Reset|Profile 2~Shooter|Writing~On the mouse
+Hangar|to{transform:translate(90px,-50px) rotate(-16deg);opacity:0}|45%{transform:translateY(-8px) rotate(-6deg)}|44~apps|3~updates|theme|All,New,Updates,Hidden|Remove this app?~Remove|Theme 1~Nordic night|Taxiing~Installed
+Haul|to{transform:translateY(60px) scaleY(1.2);opacity:0}|40%{transform:translateY(8px)}|48~MB a second|2.4~GB saved|linux|Active,Seeding,Done,Paused|Delete the files?~Delete|file(1)~Episode 1|Fetching~Finished
+Helm|to{transform:rotate(120deg) scale(.4);opacity:0}|45%{transform:rotate(14deg)}|22~tweaks on|9~seconds saved|menus|Privacy,Speed,Looks,Repair|Undo this tweak?~Undo|Set 1~Clean start|Applying~Applied
+Hive|to{transform:scale(0) rotate(-60deg);opacity:0}|25%{transform:translate(4px,-4px)}50%{transform:translate(-4px,2px)}75%{transform:translate(3px,3px)}|3~AIs answered|14~chats today|summary|Chat,Code,Write,Local|Forget this chat?~Forget|New chat~Trip ideas|Thinking~Answered
+Isle|to{transform:scaleX(.15) scaleY(.5);opacity:0}|40%{transform:scaleX(1.12) scaleY(.92)}|10~minutes left|2~things on|timer|Music,Timer,Calls,Files|End the timer?~End|Timer 1~Pasta|Joining~On a call
+Loupe|to{transform:scale(.4);opacity:0}|45%{transform:scale(1.18)}|326~photos|18~favorites|beach|2026,Trips,Family,Raw|Delete this photo?~Delete|IMG_2041~First snow|Opening~Sharp
+Lumora|0%,40%{opacity:1}20%,60%{opacity:.2}100%{opacity:0}|50%{filter:hue-rotate(140deg) brightness(1.5)}|13~effects|5~devices lit|wave|Wave,Pulse,Rain,Solid|Turn lights off?~Turn off|Scene 1~Sunset|Finding~In sync
+Mantel|to{transform:translateY(70px) rotate(12deg);opacity:0}|30%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}|72~degrees|6~widgets|calendar|Clock,Weather,Music,Notes|Take it down?~Remove|Layout 1~Workday|Placing~Placed
+Marq|to{clip-path:inset(0 0 100% 100%)}|50%{clip-path:inset(8% 5% 8% 5%)}|1280~pixels wide|57~snips|invoice|Region,Window,Text,All|Discard this snip?~Discard|snip-04~Floor plan|Capturing~Copied
+Marquee|0%,50%{opacity:1}25%{opacity:.2}100%{opacity:0;transform:scale(.94)}|40%{opacity:.35}|9.1~your rating|64~on the list|cozy mystery|Films,Shows,Games,Music|Take it off the list?~Remove|List 1~Rainy days|Matching~Picked for you
+Outpost|to{transform:translateY(60px);opacity:0}|40%{transform:translateY(-10px)}|20~ticks a second|4~players on|spawn|Players,Mods,Worlds,Logs|Stop the server?~Stop|world~Friends world|Starting~Online
+Pitstop|to{transform:translateX(-130px) skewX(22deg);opacity:0}|25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-3px)}|566~driver version|42~seconds|studio|Game,Studio,Beta,Old|Roll it back?~Roll back|Driver 2~Last good one|Installing~Installed
+Prism|to{transform:translateX(-40px);opacity:0;filter:drop-shadow(18px 0 #9b6bff)}|40%{filter:drop-shadow(-6px 0 #9b6bff) drop-shadow(6px 0 #5ee7ff);transform:translateX(3px)}|3.4~K watching|4~streams|speedrun|Live,Follow,Clips,Mine|Close this stream?~Close|Layout 2~Race night|Joining~Live
+Propdesk|to{transform:perspective(400px) rotateX(-90deg);opacity:0}|45%{transform:perspective(250px) rotateX(35deg)}|24.5~points line|71~% hit rate|rebounds|Points,Boards,Assists,Threes|Clear the slip?~Clear|Slip 1~Friday four|Updating~Fresh lines
+Redline|to{transform:rotate(60deg);transform-origin:0 100%;opacity:0}|30%{transform:rotate(-5deg)}60%{transform:rotate(5deg)}|2,910~MHz|71~degrees|memory|Core,Memory,Power,Fans|Reset the tune?~Reset|Tune 1~Quiet 4K|Testing~Stable
+Relic|to{transform:scale(.1);filter:contrast(4);opacity:0}|35%{transform:translateY(-12px)}|67~systems|412~games|racing|SNES,PS1,N64,Arcade|Start over?~Start over|SLOT 1~BOSS DOOR|Loading~Press start
+Restock|to{transform:translateX(120px);opacity:0}|40%{transform:translateX(10px)}|5~updates|1.1~GB total|browser|Security,Apps,Drivers,Skip|Skip this version?~Skip|List 1~Weekly|Stocking~On the shelf
+Reticle|to{transform:scale(0) rotate(-90deg);opacity:0}|45%{transform:scale(.86) rotate(8deg)}|144~fps|8.2~ms|latency|FPS,GPU,Heat,Crosshair|Reset the overlay?~Reset|Preset 1~Ranked|Aiming~Locked on
+Rigcard|to{transform:perspective(600px) rotateY(-180deg);opacity:0}|45%{transform:perspective(350px) rotateY(24deg)}|64~GB memory|540~watts|graphics|Specs,Looks,Photos,Share|Stop sharing?~Stop|My PC~Black box|Scanning~Card ready
+Ripple|to{clip-path:circle(0 at 50% 50%)}|0%{box-shadow:0 0 0 0 var(--a)}100%{box-shadow:0 0 0 16px transparent}|24~minutes left|8~episodes|space opera|Films,Shows,Anime,Live|Mark it unwatched?~Unmark|Profile 2~Movie night|Buffering~Playing
+Savor|to{clip-path:inset(0 100% 0 0);transform:translateX(-30px)}|40%{transform:scale(.94);opacity:.7}|30~seconds held|18~clips today|headshot|Clips,Shots,Best,Games|Delete this clip?~Delete|clip_0412~The comeback|Filling~Ready to save
+Sift|to{transform:translateY(40px);filter:blur(4px);opacity:0}|25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}|210~GB free|14~GB of junk|old videos|Videos,Games,Caches,Zips|Recycle 12 files?~Recycle|Folder 9~Keep these|Sifting~Sorted
+Sixframe|to{transform:translateX(-100%);opacity:0}|40%{transform:translateY(5px)}|3~guesses used|7~day streak|heat|Movies,Games,Shows,Random|Show the answer?~Show me|Guest~Film buff|Rolling~Frame 2
+Strata|to{transform:translate(-20px,28px);opacity:0}|45%{transform:translate(4px,-6px);box-shadow:-5px 7px 0 color-mix(in srgb,var(--a) 45%,transparent)}|1,284~files|38~folders|budget|Docs,Photos,Zips,Code|Replace the file?~Replace|New folder~2026 bids|Copying~Copied
+Switch|to{transform:translateX(-60px) scale(.8);opacity:0}|40%{transform:scale(1.07)}|14~windows|4~tiled|visual|All,This app,Screen 1,Tiled|Close this window?~Close|Desktop 2~Estimating|Switching~In front
+Terrarium|to{transform:scaleY(0) rotate(14deg);transform-origin:50% 100%}|35%{transform:rotate(-5deg);transform-origin:50% 100%}70%{transform:rotate(4deg);transform-origin:50% 100%}|6~plants|2~hours focused|fern|Fern,Cactus,Moss,Vine|Repot this one?~Repot|Plant 3~Big Al|Watering~Growing
+Tether|to{transform:translateX(80px) scaleX(1.6);opacity:0}|40%{transform:translateX(8px) scaleX(1.08)}|90~% battery|3~devices|earbuds|Audio,Pads,Mice,All|Forget this one?~Forget|BT-5120~Gym buds|Pairing~Linked
+Tide|to{transform:translateY(-40px) rotate(4deg);opacity:0}|50%{transform:translateY(-7px) rotate(2deg)}|3.1~GB today|12~apps online|updater|Today,Week,Blocked,Local|Block this app?~Block|App 7~Game launcher|Measuring~Calm
+Tonely|0%{transform:none}40%{transform:translateY(-10px) scaleY(1.1)}100%{transform:translateY(40px) scaleY(.2);opacity:0}|30%{transform:skewY(-6deg)}70%{transform:skewY(4deg)}|10~bands|4~dB of bass|bass|Flat,Warm,Bright,Night|Flatten the curve?~Flatten|Custom 1~Late set|Matching~Tuned
+Watchwell|to{transform:scale(1.15);filter:saturate(0);opacity:0}|45%{transform:scale(1.1)}|12~saved|38~minutes|how it works|Later,Subs,History,Lists|Clear history?~Clear|Playlist 1~Workshop|Buffering~Smooth
+`);
+
+/* ---- Batch 8: one-shot pieces any app can use. Line: name | use | then what that type needs ---- */
+const pieces=src=>{const F='color-mix(in srgb,var(--f) 24%,transparent)',flick=box=>{const w=box.querySelector('[data-go]');w.onclick=()=>w.classList.toggle('on')},play={re:0,auto:1.4,act:'Click it',j:flick};
+ const win='<div class="v V"><b></b><p></p><p></p><u></u></div>',rows=o=>`<div class="l">${o?'<p class="x"></p>':'<p></p><p class="x"></p>'}<p></p><p></p></div>`,ls='.l{display:grid;gap:8px;width:206px}.l p{margin:0;height:32px;border-radius:9px;background:var(--f)}.l .x{background:var(--a)}';
+ const T={
+ Toggles:([c])=>['Toggles','<div class="t" data-go><i></i></div>',`.t{position:relative;width:104px;height:54px;border-radius:27px;background:${F};cursor:pointer;transition:background .3s}.t i{position:absolute;left:6px;top:6px;width:42px;height:42px;border-radius:21px;background:var(--f);transition:all .35s cubic-bezier(.4,0,.2,1)}.t.on{background:var(--a)}.t.on i{transform:translateX(50px)}`+c,play],
+ Tabs:([c])=>['Tabs',`<div class="t" data-go style="--n:0"><i></i>${['home','find','heart','user'].map((k,n)=>`<b class="${n?'':'on'}"><svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg></b>`).join('')}</div>`,`.t{position:relative;display:flex;padding:6px;border-radius:26px;background:${F};cursor:pointer}.t b{position:relative;flex:0 0 52px;height:40px;display:grid;place-items:center;transition:color .25s}.t b.on{color:var(--b)}svg{width:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.t i{position:absolute;left:6px;top:6px;width:52px;height:40px;border-radius:20px;background:var(--f);transform:translateX(calc(var(--n)*52px));transition:transform .35s cubic-bezier(.4,0,.2,1)}`+c,{re:0,auto:1.2,act:'Click it',j:box=>{const t=box.querySelector('.t'),B=[...t.querySelectorAll('b')];let n=0;t.onclick=e=>{const k=B.indexOf(e.target.closest('b'));n=e.isTrusted&&k>=0?k:(n+1)%4;t.style.setProperty('--n',n);B.forEach((b,i)=>b.classList.toggle('on',i===n));t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}}}],
+ 'Rows leaving':([t,k])=>['Lists',rows(0),ls+`.x{animation:x ${t.replace(/^(\S+)/,'$1 .6s')} forwards}@keyframes x{${k}}.x~p{animation:up .35s ${(parseFloat(t)+.6).toFixed(2)}s cubic-bezier(.3,1.1,.4,1) forwards}@keyframes up{to{transform:translateY(-40px)}}`,{re:2.6}],
+ 'Rows arriving':([t,k])=>['Lists',rows(1),ls+`.x{animation:x ${t.replace(/^(\S+)/,'$1 .6s')} both}@keyframes x{${k}}.x~p{animation:dn .35s .4s cubic-bezier(.3,1.1,.4,1) both}@keyframes dn{from{transform:translateY(-40px)}}`,{re:2.6}],
+ Toasts:([t,a,z,c])=>['Toasts','<div class="s"><p><span class="n"><i><svg viewBox="0 0 24 24"><path d="M5 13l5 5L19 7"/></svg></i><b>All saved</b></span></p></div>',`.s{position:absolute;inset:0;padding:22px;display:grid;align-items:end;justify-items:center;overflow:hidden}.s p{margin:0;animation:a ${t.replace(/^(\S+)/,'$1 .3s')} both}@keyframes a{${a}}.n{position:relative;display:flex;align-items:center;gap:11px;padding:11px 20px 11px 12px;border-radius:12px;background:var(--f);color:var(--b);animation:z .4s 2.5s ease-in forwards}@keyframes z{${z}}.n i{display:grid;place-items:center;width:26px;height:26px;border-radius:13px;background:var(--a)}svg{width:17px;fill:none;stroke:var(--b);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}`+c,{re:3.4}],
+ Covers:([t,k])=>['Covers','<div class="r"><i></i><i></i><i></i></div>',`.r{display:flex;gap:11px}.r i{width:64px;height:96px;border-radius:9px;background:radial-gradient(circle at 50% 38%,var(--b) 0 15px,transparent 16px),linear-gradient(var(--a) 68%,var(--f) 0);animation:c ${t} both}.r i:nth-child(2){background:linear-gradient(135deg,var(--f) 50%,var(--a) 0);animation-delay:.12s}.r i:nth-child(3){background:radial-gradient(circle at 100% 100%,var(--a) 0 44px,transparent 45px),var(--f);animation-delay:.24s}@keyframes c{${k}}`,{re:2.6}],
+ 'Cover hover':([c])=>['Covers','<div class="k" data-go><div class="p"><u></u><div class="q"><b>Title</b></div></div></div>',`.k{position:relative;z-index:0;width:104px;height:142px;cursor:pointer}.p{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:var(--a);transition:.35s cubic-bezier(.2,.9,.2,1)}.p u{position:absolute;inset:0;border-radius:12px;background:radial-gradient(circle at 50% 40%,var(--b) 0 24px,transparent 25px),linear-gradient(transparent 72%,var(--f) 0),var(--a);transition:.5s}.q{position:absolute;inset:auto 0 0;height:42px;padding:11px;background:var(--f);color:var(--b);text-align:center;transition:.35s}.p:not(:hover) .q{}`+(/\.q[{ ]/.test(c)?'':'.q{display:none}')+c,play],
+ Numbers:([z,a,c])=>['Numbers','<div class="n"><b class="o">48</b><b class="w">49</b></div>',`.n{display:grid;font-size:78px;line-height:1.15;font-variant-numeric:tabular-nums}.n b{grid-area:1/1;text-align:center}.o{animation:o .4s .7s cubic-bezier(.4,0,.6,1) forwards}.w{animation:w .5s .8s cubic-bezier(.2,.9,.2,1) both}@keyframes o{${z}}@keyframes w{${a}}`+c,{re:2.6}],
+ Fields:([c])=>['Fields','<div class="w" data-go><div class="d"><span>Name</span><b>something</b></div></div>',`@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}.w{display:grid;justify-items:center;cursor:text}.d{position:relative;width:214px;height:58px;padding:8px 16px;border-radius:12px;background:color-mix(in srgb,var(--f) 16%,transparent);transition:.35s cubic-bezier(.2,.9,.2,1)}.d span{display:block;font-size:14px;opacity:.75;width:max-content;transform-origin:0 50%;transition:.3s}.d b{display:block;font-size:18px}`+c,{...play,auto:1.6}],
+ Progress:([c])=>['Progress','<div class="t"><i></i></div>',`@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}.t{position:relative;width:200px;height:22px;border-radius:11px;overflow:hidden;background:${F}}i{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:11px;background:var(--a);overflow:hidden}@keyframes g{from{width:0}}`+c,{re:/infinite/.test(c)&&!/both/.test(c)?0:3.4}],
+ Themes:([t,k])=>['Themes',`<div class="W">${win}${win.replace('V','N')}</div>`,`@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}.W{position:relative;width:212px;height:142px;border-radius:14px;overflow:hidden}.v{position:absolute;inset:0;padding:18px}.V{background:#fff;color:#1c1530}.N{background:#1c1530;color:#fff;animation:n ${t.replace(/^(\S+)/,'$1 .7s')} both${k.includes('--p')?';-webkit-mask:conic-gradient(#000 var(--p),transparent 0);mask:conic-gradient(#000 var(--p),transparent 0)':''}}.v b{display:block;width:46%;height:16px;border-radius:8px;background:currentColor}.v p{height:11px;margin:12px 0 0;border-radius:6px;background:currentColor;opacity:.25}.v p+p{width:66%}.v u{position:absolute;right:18px;bottom:18px;width:62px;height:28px;border-radius:9px;background:var(--a)}@keyframes n{${k}}`,{re:2.9}],
+ Dialogs:([t,a,z])=>['Dialogs','<div class="m"></div><div class="z"><div class="d"><b>Keep changes?</b><p><i></i><i></i></p></div></div>',`.box{overflow:hidden}.m{position:absolute;inset:0;background:#0006;animation:mi .25s .3s both,mo .25s 2.6s forwards}@keyframes mi{from{opacity:0}}@keyframes mo{to{opacity:0}}.z{position:relative;animation:z .35s 2.5s ease-in forwards}@keyframes z{${z}}.d{width:200px;padding:20px 18px 16px;border-radius:16px;background:var(--b);color:var(--f);box-shadow:0 12px 30px #0005;text-align:center;font-size:17px;animation:d ${t.replace(/^(\S+)/,'$1 .3s')} both}@keyframes d{${a}}.d p{display:flex;gap:9px;margin:20px 0 0}.d i{flex:1;height:32px;border-radius:10px;background:${F}}.d i+i{background:var(--a)}`,{re:3.5}]};
+ let sec;for(const l of src.trim().split('\n')){if(l[0]==='#'){sec=l.slice(1);continue}const [n,u,...rest]=l.split('|'),[c,h,s,x]=T[sec](rest);LIB.push({i:'g-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-'),n,u,c,p:[],v:8,h,s,...x})}};
+pieces(`
+#Toggles
+Plain slide|Any on or off setting|
+Late color|The knob goes first, color follows|.t{transition:background .35s .22s}
+Overshoot knob|Playful settings|.t i{transition:transform .5s cubic-bezier(.4,1.9,.5,1)}
+Squash knob|A soft, rubbery switch|.t.on i{animation:q .4s}.t i{animation:q2 .4s}@keyframes q{40%{width:58px}}@keyframes q2{40%{width:58px;margin-left:-16px}}
+Rolling knob|A knob that really rolls|.t i{background:linear-gradient(var(--f) 46%,var(--b) 46% 54%,var(--f) 54%);transition:transform .5s}.t.on i{transform:translateX(50px) rotate(360deg)}
+Knob becomes a tick|On means confirmed|.t i::after{content:"";position:absolute;left:14px;top:9px;width:10px;height:18px;border:solid var(--a);border-width:0 5px 5px 0;transform:rotate(45deg) scale(0);transition:transform .3s .15s cubic-bezier(.3,1.8,.4,1)}.t.on i::after{transform:rotate(45deg)}
+Dash to dot|Off shows a dash, on shows a dot|.t i::after{content:"";position:absolute;inset:18px 10px;border-radius:9px;background:var(--b);transition:inset .3s}.t.on i::after{inset:14px}
+Rocker switch|A wall switch tipping|.t{border-radius:12px;perspective:240px}.t i{left:6px;width:92px;border-radius:8px;background:linear-gradient(90deg,var(--f),var(--b));transform:rotateY(-18deg)}.t.on i{transform:rotateY(18deg)}
+Vertical flick|A lever going up|.t{width:54px;height:104px}.t i{top:56px}.t.on i{transform:translateY(-50px)}
+Square latch|Sharper apps|.t,.t i{border-radius:6px}.t i{transition:transform .22s steps(4)}
+Thin rail|Big knob on a slim track|.t{height:16px;border-radius:8px}.t i{top:-13px;left:0}.t.on i{transform:translateX(62px)}
+Knob grows when on|Small off, large on|.t i{transform:scale(.55)}.t.on i{transform:translateX(50px)}
+Fill floods in|Color pouring from the knob|.t{overflow:hidden}.t::before{content:"";position:absolute;left:6px;top:6px;width:42px;height:42px;border-radius:50%;background:var(--a);transform:scale(0);transition:transform .45s}.t.on::before{transform:scale(6)}.t.on{background:color-mix(in srgb,var(--f) 24%,transparent)}
+Outline to solid switch|Quiet until it matters|.t{background:none;box-shadow:inset 0 0 0 4px var(--f)}.t.on{background:var(--a);box-shadow:inset 0 0 0 4px var(--a)}
+Two halves|Yes on one side, no on the other|.t{width:120px;border-radius:10px;overflow:hidden}.t i{left:0;top:0;width:60px;height:54px;border-radius:0}.t.on i{transform:translateX(60px)}
+Eye lid|Show or hide something|.t{width:84px;height:84px;border-radius:50%}.t i{left:21px;top:21px;transform:scaleY(.12)}.t.on i{transform:none}
+Sun into moon|Light or dark|.t i{box-shadow:none;background:#ffc53d}.t.on i{background:transparent;box-shadow:inset -13px -5px 0 #fff}.t.on{background:#2b2f63}
+Magnet snap|Pulled over at the last moment|.t i{transition:transform .5s cubic-bezier(.9,-.4,.9,1)}
+Heavy slide|A slow, weighty switch|.t i{transition:transform .8s cubic-bezier(.7,0,.2,1)}.t{transition:background .8s}
+Stamp down|The knob lifts and lands|.t.on i{animation:sd .45s}@keyframes sd{0%{transform:none}50%{transform:translate(25px,-26px) scale(1.25)}100%{transform:translateX(50px)}}
+Glow when on|Lamps and lighting|.t i{transition:all .35s}.t.on i{background:#fff;box-shadow:0 0 22px 8px var(--a)}
+Trail behind|A short ghost follows|.t::after{content:"";position:absolute;left:6px;top:6px;width:42px;height:42px;border-radius:50%;background:var(--f);opacity:.3;transition:transform .6s .06s}.t.on::after{transform:translateX(50px)}
+Split and join|The knob crosses in two pieces|.t i{clip-path:inset(0);transition:transform .45s}.t.on i{animation:sj .45s}@keyframes sj{50%{clip-path:polygon(0 0,100% 0,100% 38%,0 38%,0 62%,100% 62%,100% 100%,0 100%)}}
+Label under the knob|On and Off spelled out|.t{width:130px}.t::before{content:"Off";position:absolute;right:20px;top:14px;font-weight:700;font-size:20px}.t.on::before{content:"On";right:auto;left:24px;color:var(--b)}.t.on i{transform:translateX(76px)}
+#Tabs
+Lagging edge|One side of the pill leads|.t i{left:calc(var(--n)*52px + 6px);right:calc((3 - var(--n))*52px + 6px);width:auto;transform:none;transition:left .4s,right .2s}
+Hop between tabs|A little jump each time|.t.go i{animation:ho .4s}@keyframes ho{50%{margin-top:-20px}}
+Thin line under|The classic underline|.t i{top:auto;bottom:4px;height:5px;border-radius:3px;background:var(--a)}.t b.on{color:inherit}
+Line on top|Docked panels|.t i{height:5px;top:2px;border-radius:3px;background:var(--a)}.t b.on{color:inherit}
+Dot below|Minimal navigation|.t i{top:auto;bottom:3px;width:10px;height:10px;margin-left:21px;background:var(--a)}.t b.on{color:inherit}
+Shrink and grow|The pill leaves one, appears at the next|.t i{transition:none}.t.go i{animation:sg .35s cubic-bezier(.3,1.5,.4,1)}@keyframes sg{from{scale:0}}
+Fold over|The pill turns as it goes|.t.go i{animation:fo .4s}@keyframes fo{50%{rotate:y 90deg}}
+Selected one lifts|No pill, just height|.t i{display:none}.t b{transition:.3s cubic-bezier(.3,1.6,.4,1)}.t b.on{transform:translateY(-14px) scale(1.25);color:var(--a)}
+Selected one swells|Dock-style tabs|.t i{opacity:0}.t b{transition:.3s;transform:scale(.7);opacity:.6}.t b.on{transform:scale(1.4);opacity:1;color:inherit}
+Folder tab|The open tab joins the page|.t{align-self:center;border-radius:14px 14px 0 0;box-shadow:0 46px 0 var(--f);margin-bottom:46px;padding-bottom:0}.t i{border-radius:12px 12px 0 0;bottom:0;height:46px}
+Liquid pill|Stretches in the middle|.t.go i{animation:lq .45s}@keyframes lq{45%{scale:1.5 .72}}
+Square block|Hard edges, quick steps|.t,.t i{border-radius:4px}.t i{transition:transform .2s steps(3)}
+Ring around|An outline moving along|.t i{background:none;box-shadow:inset 0 0 0 4px var(--a)}.t b.on{color:inherit}
+Spotlight tab|A soft light behind the open tab|.t i{background:var(--a);filter:blur(12px);opacity:.8}.t b.on{color:inherit}
+Icon spins in|The new tab turns once|.t b.on{animation:is .45s}@keyframes is{from{transform:rotate(-180deg) scale(.4)}}
+Icon drops in|The new tab falls into its pill|.t{overflow:hidden}.t b.on{animation:id .35s}@keyframes id{from{transform:translateY(-34px)}}
+Rubber pull|Passes the tab, comes back|.t i{transition:transform .55s cubic-bezier(.3,1.9,.4,1)}
+Steady glide|Calm and even|.t i{transition:transform .5s ease-in-out}
+Bar grows between|A bridge from old to new|.t i{height:5px;top:auto;bottom:4px;background:var(--a)}.t.go i{animation:bg .4s}@keyframes bg{40%{scale:2.4 1}}.t b.on{color:inherit}
+Color follows|Every tab has its own color|.t i{background:hsl(calc(var(--n)*80 + 10) 80% 58%);transition:.35s}
+Vertical rail|Side navigation|.t{flex-direction:column;width:62px;height:auto}.t b{height:40px;flex:none}.t i{height:40px;transform:translateY(calc(var(--n)*40px))}
+Under-glow line|A bright line with a halo|.t i{top:auto;bottom:4px;height:4px;background:var(--a);box-shadow:0 -4px 18px 3px var(--a)}.t b.on{color:inherit}
+#Rows leaving
+Slides out left|Swiped away|.4s ease-in|to{transform:translateX(-240px)}
+Slides out right|Marked as done|.4s ease-in|to{transform:translateX(240px)}
+Drops off the list|Deleted for good|.6s ease-in|30%{transform:rotate(6deg);transform-origin:0 0}to{transform:translateY(170px) rotate(26deg);opacity:0}
+Shrinks to nothing|Small lists|.35s ease-in|to{transform:scale(0)}
+Squeezes flat|Collapsing rows|.3s ease-in|to{transform:scaleY(0)}
+Closes like shutters|Pinched from both sides|.35s ease-in|to{clip-path:inset(50% 0)}
+Pulled into its icon|Everything goes to the left|.45s cubic-bezier(.7,0,.8,.4)|to{transform:scale(.05);transform-origin:16px 50%;opacity:.2}
+Sent to the corner|Off to the trash can|.6s cubic-bezier(.6,-.2,.8,.5)|to{transform:translate(90px,90px) scale(.1) rotate(40deg);opacity:0}
+Red flash first|A clear goodbye|.6s ease-in|25%,45%{background:#e03131;transform:none}to{background:#e03131;transform:translateX(240px)}
+Crossed out first|Finished tasks|.8s ease-in|0%{background:linear-gradient(var(--a),var(--a)) 0 50%/0 4px no-repeat var(--f)}50%{background:linear-gradient(var(--a),var(--a)) 0 50%/100% 4px no-repeat var(--f);opacity:1}to{background:linear-gradient(var(--a),var(--a)) 0 50%/100% 4px no-repeat var(--f);opacity:0}
+Blurs away|Gently forgotten|.5s ease-in|to{filter:blur(12px);opacity:0}
+Folds up and back|Like a closing lid|.4s ease-in|to{transform:perspective(300px) rotateX(90deg);transform-origin:50% 0}
+Turns edge on|Thin, then gone|.4s ease-in|to{transform:perspective(400px) rotateY(90deg)}
+Tumbles out|Playful removal|.6s ease-in|to{transform:translateX(230px) rotate(120deg)}
+Winds up, then shoots|A little back-swing|.5s cubic-bezier(.6,-.6,.8,.4)|to{transform:translateX(240px)}
+Lifts off|Archived upward|.45s ease-in|to{transform:translateY(-120px);opacity:0}
+Eaten from the right|Wiped across|.45s linear|to{clip-path:inset(0 100% 0 0)}
+Splits down the middle|Opened and gone|.45s ease-in|0%{clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%)}to{clip-path:polygon(0 0,0 0,0 100%,100% 100%,100% 0,100% 0,100% 100%,0 100%)}
+Flickers out|Screens and signals|.5s steps(1)|0%{opacity:1}20%{opacity:.2}35%{opacity:1}55%{opacity:.1}70%{opacity:.7}to{opacity:0}
+Pops like a bubble|Quick and light|.3s ease-out|50%{transform:scale(1.12)}to{transform:scale(1.3);opacity:0}
+Peels off|From one corner|.5s ease-in|to{transform:rotate(-24deg) translate(-60px,-70px);transform-origin:100% 100%;opacity:0}
+Fades in steps|Retro apps|.5s steps(4)|to{opacity:0}
+Sinks behind|Pushed back into the page|.4s ease-in|to{transform:scale(.8);opacity:0}
+Steps aside politely|Slow and even|.7s ease-in-out|to{transform:translateX(60px);opacity:0}
+#Rows arriving
+Slots in from the left|New at the top|.45s cubic-bezier(.2,.9,.2,1)|from{transform:translateX(-230px)}
+Slots in from the right|Incoming items|.45s cubic-bezier(.2,.9,.2,1)|from{transform:translateX(230px)}
+Highlighted, then settles|So you notice it|1.2s ease-out|0%{transform:scaleY(0);background:var(--a)}25%,60%{transform:none;background:var(--a)}
+Grows from a line|The gap opens and fills|.4s cubic-bezier(.3,1.4,.4,1)|from{transform:scaleY(.06)}
+Drops into the gap|Falling into place|.5s cubic-bezier(.3,1.5,.5,1)|from{transform:translateY(-70px);opacity:0}
+Floats up into place|From below|.5s cubic-bezier(.2,.9,.2,1)|from{transform:translateY(60px);opacity:0}
+Inflates|From its center|.4s cubic-bezier(.3,1.7,.4,1)|from{transform:scale(0)}
+Pressed on like a sticker|Big, then stuck|.4s cubic-bezier(.3,.8,.3,1)|from{transform:scale(1.6) rotate(-5deg);opacity:0}
+Flips down|Like a flap board|.45s cubic-bezier(.3,1.4,.4,1)|from{transform:perspective(300px) rotateX(-95deg);transform-origin:50% 0}
+Swings round|Turning to face you|.5s cubic-bezier(.3,1.3,.4,1)|from{transform:perspective(500px) rotateY(95deg);transform-origin:0 50%}
+Draws across|Like a marker line|.5s cubic-bezier(.4,0,.2,1)|from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}
+Opens from the middle|Both ways at once|.45s cubic-bezier(.4,0,.2,1)|from{clip-path:inset(0 50%)}to{clip-path:inset(0)}
+Comes into focus|Blurred, then sharp|.5s ease-out|from{filter:blur(12px);opacity:0}
+Thrown in|Skids to a stop|.6s cubic-bezier(.1,.9,.2,1)|from{transform:translateX(260px) rotate(12deg)}
+Bounces twice|Hello, I am new|.7s linear|0%{transform:translateY(-90px);opacity:0}40%{transform:none;opacity:1}58%{transform:translateY(-16px)}74%{transform:none}86%{transform:translateY(-5px)}100%{transform:none}
+Loads in blocks|Pixel by pixel|.5s steps(6)|from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}
+Grey, then real|Placeholder turning into content|.9s ease-out|0%,50%{background:color-mix(in srgb,var(--f) 25%,transparent)}
+Stretch and snap|Too wide, then right|.5s cubic-bezier(.3,1.6,.4,1)|from{transform:scaleX(1.25) scaleY(.3);opacity:0}
+Slides from under the row above|Tucked in behind|.45s cubic-bezier(.2,.9,.2,1)|from{transform:translateY(-40px);clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}
+Blinks into being|Sharp and technical|.5s steps(1)|0%{opacity:0}20%{opacity:1}40%{opacity:0}60%{opacity:1}
+Unrolls|Like a small scroll|.5s cubic-bezier(.3,1,.4,1)|from{transform:scaleX(0);transform-origin:0}
+Settles with a tilt|A casual landing|.6s cubic-bezier(.3,1.8,.5,1)|from{transform:rotate(-9deg) translateY(-20px);opacity:0}
+#Toasts
+Up from the bottom|The everyday toast|.45s cubic-bezier(.2,1,.3,1)|from{transform:translateY(90px)}|to{transform:translateY(90px)}|
+Corner slide|Bottom right, like Windows|.45s cubic-bezier(.2,1,.3,1)|from{transform:translateX(200px)}|to{transform:translateX(200px)}|.s{justify-items:end}
+Down from the top|Phone style|.5s cubic-bezier(.3,1.4,.4,1)|from{transform:translateY(-90px)}|to{transform:translateY(-90px)}|.s{align-items:start}
+Pill that widens|Icon first, words after|.6s cubic-bezier(.3,1.2,.4,1)|from{clip-path:inset(0 73% 0 0 round 24px)}to{clip-path:inset(0 round 24px)}|to{clip-path:inset(0 73% 0 0 round 24px);opacity:0}|.n{border-radius:24px}
+Drop and swing|Hung from the top edge|.8s cubic-bezier(.3,1.8,.5,1)|from{transform:rotate(-50deg) translateY(-60px);transform-origin:50% -40px}|to{transform:translateY(-100px)}|.s{align-items:start}
+Stamp in the middle|Short, bold messages|.35s cubic-bezier(.3,.9,.3,1)|from{transform:scale(2);opacity:0}|to{transform:scale(.8);opacity:0}|.s{align-items:center}
+Timer line|Shows how long it stays|.4s ease-out|from{transform:translateY(80px)}|to{opacity:0}|.n::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--a);transform-origin:0;animation:tl 2s .5s linear both}@keyframes tl{to{transform:scaleX(0)}}.n{overflow:hidden}
+Side ribbon|A strip from the left edge|.5s cubic-bezier(.2,1,.3,1)|from{transform:translateX(-200px)}|to{transform:translateX(-200px)}|.s{justify-items:start;padding-left:0}.n{border-radius:0 12px 12px 0}
+Edge to edge bar|A full-width message|.4s ease-out|from{transform:translateY(100%)}|to{transform:translateY(100%)}|.s{padding:0}.s p,.n{width:100%}.n{border-radius:0;justify-content:center}
+Bubble up|Rises slowly, floats off|.7s ease-out|from{transform:translateY(60px) scale(.6);opacity:0}|to{transform:translateY(-70px);opacity:0}|
+Flip card toast|Turns over into view|.5s cubic-bezier(.3,1.4,.4,1)|from{transform:perspective(400px) rotateX(-90deg);transform-origin:50% 100%}|to{transform:perspective(400px) rotateX(90deg);transform-origin:50% 0;opacity:0}|
+Shaken awake|Needs a look|.6s linear|0%{transform:translateY(80px)}40%{transform:none}55%{transform:translateX(-8px)}70%{transform:translateX(8px)}85%{transform:translateX(-4px)}100%{transform:none}|to{transform:translateY(80px)}|
+Quiet fade|Never distracting|.6s ease|from{opacity:0}|to{opacity:0}|
+Speech bubble|From someone or something|.4s cubic-bezier(.3,1.7,.4,1)|from{transform:scale(0);transform-origin:20px 100%}|to{transform:scale(0);transform-origin:20px 100%}|.n::before{content:"";position:absolute;left:22px;bottom:-8px;width:18px;height:18px;background:inherit;transform:rotate(45deg)}
+Torn ticket|A receipt-like note|.6s steps(8)|from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}|to{transform:translateY(100px) rotate(12deg)}|.n{border-radius:2px;border-bottom:4px dashed var(--b)}.s{align-items:start}
+Icon hops|A happy little mark|.4s ease-out|from{transform:translateY(80px)}|to{transform:translateY(80px)}|.n i{animation:ih .5s .5s 2}@keyframes ih{50%{transform:translateY(-12px)}}
+Glow pulse toast|Something is live|.4s ease-out|from{opacity:0;transform:scale(.9)}|to{opacity:0}|.n{animation:gp 1s infinite!important;box-shadow:0 0 0 0 var(--a)}@keyframes gp{to{box-shadow:0 0 0 14px transparent}}
+Zoomed from the icon|Starts at its source|.45s cubic-bezier(.3,1.3,.4,1)|from{transform:scale(.1);transform-origin:24px 50%;opacity:0}|to{transform:scale(.1);transform-origin:24px 50%;opacity:0}|
+Springy hop in|Cheerful updates|.7s cubic-bezier(.3,2,.4,1)|from{transform:translateY(80px)}|to{transform:translateY(80px)}|
+Slip under|Comes out from behind an edge|.5s cubic-bezier(.2,1,.3,1)|from{transform:translateY(50px)}|to{transform:translateY(50px)}|.s{padding-bottom:26px}.s p{overflow:hidden;padding-top:4px}.s::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:4px;background:var(--f)}
+Two-step arrival|Peeks, waits, comes out|.9s ease-out|0%{transform:translateX(200px)}30%,55%{transform:translateX(130px)}100%{transform:none}|to{transform:translateX(200px)}|.s{justify-items:end}
+Typed notice|One character at a time|.8s steps(14)|from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}|to{opacity:0}|.n{border-radius:4px}
+Swept aside|Dismissed with a flick|.4s ease-out|from{transform:translateY(80px)}|20%{transform:translateX(-14px)}to{transform:translateX(240px) rotate(8deg)}|
+Color flash|Bright, then normal|.4s ease-out|from{transform:translateY(80px)}|to{opacity:0}|.n b,.n i{position:relative}.n::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--a);animation:cf 1s .3s both}@keyframes cf{to{opacity:0}}
+#Covers
+Soft to sharp|Artwork still loading|.7s ease-out|from{filter:blur(14px);opacity:.3}
+Dealt onto the shelf|Posters like cards|.5s cubic-bezier(.2,.9,.2,1)|from{transform:translate(-160px,60px) rotate(-30deg)}
+Stood up one by one|A shelf being set|.5s cubic-bezier(.3,1.5,.4,1)|from{transform:perspective(500px) rotateX(-90deg);transform-origin:50% 100%}
+Turned to face out|Spines becoming covers|.6s cubic-bezier(.3,1.2,.4,1)|from{transform:perspective(500px) rotateY(-88deg);transform-origin:0 50%}
+Rising row|Calm and simple|.5s cubic-bezier(.2,.9,.2,1)|from{transform:translateY(50px);opacity:0}
+Dropped and settled|A bit of weight|.6s linear|0%{transform:translateY(-170px)}50%{transform:none}68%{transform:translateY(-16px)}84%{transform:none}92%{transform:translateY(-4px)}100%{transform:none}
+Blinds open|Strips turning over|.7s ease-out|from{-webkit-mask:repeating-linear-gradient(#0000 0 14px,#000 14px 14.5px);mask:repeating-linear-gradient(#0000 0 14px,#000 14px 14.5px)}to{-webkit-mask:repeating-linear-gradient(#000 0 14px,#000 14px 14.5px);mask:repeating-linear-gradient(#000 0 14px,#000 14px 14.5px)}
+Wiped on from below|Posters filling up|.6s cubic-bezier(.4,0,.2,1)|from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}
+Circle spreads|From the middle of each|.6s ease-out|from{clip-path:circle(0)}to{clip-path:circle(100%)}
+Color returns|Grey to full color|.9s ease-out|from{filter:grayscale(1) brightness(.6)}
+Developing photo|Bright, then right|1s ease-out|from{filter:brightness(3) contrast(.3)}
+Big pixels first|Chunky then clean|.6s steps(5)|from{transform:scale(.2);filter:contrast(2)}
+Zoom settle|A slow push in|.9s cubic-bezier(.2,.8,.2,1)|from{transform:scale(1.35);opacity:0}
+Slid along the shelf|From the right edge|.6s cubic-bezier(.2,1,.3,1)|from{transform:translateX(260px)}
+Tilted into place|Loose, then straight|.6s cubic-bezier(.3,1.7,.4,1)|from{transform:rotate(-18deg) scale(.8);opacity:0}
+Popped up|Quick and bouncy|.4s cubic-bezier(.3,1.8,.4,1)|from{transform:scale(0)}
+Diagonal cut|A sharp slice across|.6s cubic-bezier(.4,0,.2,1)|from{clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%)}to{clip-path:polygon(0 0,160% 0,100% 100%,-60% 100%)}
+Light sweeps on|Lit from left to right|.8s ease-out|from{filter:brightness(0)}
+Paper unfolds|Half at a time|.7s cubic-bezier(.4,0,.2,1)|0%{clip-path:inset(0 0 50% 0);transform:scaleX(0)}45%{clip-path:inset(0 0 50% 0);transform:none}100%{clip-path:inset(0);transform:none}
+Flicked through|Fast to slow|.7s cubic-bezier(.1,.8,.1,1)|from{transform:translateY(400px)}
+Emerges from the dark|For film and games|1s ease-out|from{opacity:0;filter:brightness(.2)}
+Hung on the wall|Swinging to a stop|.9s cubic-bezier(.3,1.9,.5,1)|from{transform:rotate(22deg);transform-origin:50% -20px;opacity:0}
+Sleeve pull|Slid out from the one before|.5s cubic-bezier(.2,1,.3,1)|from{transform:translateX(-66px);opacity:0}
+Printed in|Line after line|.8s steps(10)|from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}
+#Cover hover
+Lift|A small raise|.on .p{transform:translateY(-10px);box-shadow:0 16px 20px #0005}
+Grow|Bigger than its neighbours|.on .p{transform:scale(1.12)}
+Zoom inside the frame|The picture moves, the frame stays|.on .p u{transform:scale(1.25)}
+Title slides up|The name on demand|.q{transform:translateY(110%)}.on .q{transform:none}
+Title fades over|Whole cover darkens|.q{inset:0;height:auto;opacity:0;display:grid;place-items:center}.on .q{opacity:1}
+Tilt toward you|A little depth|.p{transform:perspective(500px)}.on .p{transform:perspective(500px) rotateY(-20deg) rotateX(7deg)}
+Shine passes|Light across the case|.p::after{content:"";position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 40%,#fff8 50%,transparent 60%);transform:translateX(-110%);transition:.7s}.on .p::after{transform:translateX(110%)}
+Ring snaps on|Keyboard or controller focus|.p{overflow:visible}.p::before{content:"";position:absolute;inset:-16px;border:4px solid var(--a);border-radius:20px;opacity:0;transition:.25s}.on .p::before{inset:-8px;opacity:1}
+Glow in its own color|Cover light on the wall|.on .p{box-shadow:0 0 44px 8px var(--a)}
+Pops out of the box|A disc slides from behind|.p{overflow:visible}.p::before{content:"";position:absolute;z-index:-1;left:10%;top:14%;width:86px;height:86px;border-radius:50%;background:radial-gradient(var(--b) 10px,var(--f) 11px);transition:.45s}.on .p::before{transform:translateX(56px) rotate(180deg)}
+Opens like a book|A look inside|.k{background:var(--f);border-radius:12px}.p{transform-origin:0 50%;transform:perspective(600px)}.on .p{transform:perspective(600px) rotateY(-62deg)}
+Turns over|Details on the back|.on .p{animation:tn .6s both}@keyframes tn{49%{transform:perspective(600px) rotateY(90deg)}50%{transform:perspective(600px) rotateY(-90deg);filter:brightness(.5)}to{filter:brightness(.5)}}
+Color wakes up|Grey until pointed at|.p{filter:grayscale(1)}.on .p{filter:none}
+Buttons rise|Play and save appear|.q{background:none;display:flex;gap:8px;justify-content:center;transform:translateY(120%)}.q::before,.q::after{content:"";width:30px;height:30px;border-radius:50%;background:var(--b)}.q b{display:none}.on .q{transform:none}
+Play mark appears|Trailers and clips|.p::before{content:"";position:absolute;z-index:1;left:50%;top:50%;margin:-22px -12px;border:solid transparent;border-width:20px 0 20px 32px;border-left-color:var(--f);transform:scale(0);transition:.35s cubic-bezier(.3,1.7,.4,1)}.on .p::before{transform:none}
+Sinks when pressed|A real push|.on .p{transform:scale(.92);filter:brightness(.8)}
+Corner turns up|There is more behind|.p{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.on .p{clip-path:polygon(0 0,70% 0,100% 22%,100% 100%,0 100%,0 0)}
+Outline shifts|A print that slipped|.p{overflow:visible}.p::before{content:"";position:absolute;inset:0;border:3px solid var(--f);border-radius:12px;transition:.35s}.on .p::before{transform:translate(12px,12px)}
+Wiggle hello|A small shake of interest|.on .p{animation:wg .5s}@keyframes wg{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+Slow pan|The art drifts sideways|.p u{inset:0 -40%;transition:transform 1.3s ease-out}.on .p u{transform:translateX(-18%)}
+Rating pops up|Your score on the corner|.p{overflow:visible}.p::before{content:"9";position:absolute;z-index:2;right:-14px;top:-14px;width:42px;height:42px;border-radius:50%;background:var(--f);color:var(--b);font:700 22px/42px sans-serif;text-align:center;transform:scale(0);transition:.35s cubic-bezier(.3,1.8,.4,1)}.on .p::before{transform:none}
+Shadow stretches|The sun going down|.p{box-shadow:4px 4px 0 var(--f)}.on .p{box-shadow:18px 18px 0 var(--f);transform:translate(-9px,-9px)}
+#Numbers
+Rolls up|Counts going up|to{transform:translateY(-100%)}|from{transform:translateY(100%)}|.n{overflow:hidden}
+Rolls down|Counts going down|to{transform:translateY(100%)}|from{transform:translateY(-100%)}|.n{overflow:hidden}
+Cross dissolve|Quiet changes|to{opacity:0}|from{opacity:0}|
+Pop and replace|Scores|to{transform:scale(0)}|from{transform:scale(1.8);opacity:0}|
+Flap board number|Airport style|to{transform:perspective(300px) rotateX(-90deg)}|from{transform:perspective(300px) rotateX(90deg)}|.n b{background:var(--f);color:var(--b);border-radius:12px;padding:0 14px}
+Coin flip number|Turns on its side|to{transform:perspective(400px) rotateY(90deg)}|from{transform:perspective(400px) rotateY(-90deg)}|
+Blur through|Fast changing values|to{filter:blur(10px);opacity:0;transform:translateY(-20px)}|from{filter:blur(10px);opacity:0;transform:translateY(20px)}|
+Knocked aside|The new one pushes in|to{transform:translateX(-140px)}|from{transform:translateX(140px)}|.n{overflow:hidden}
+Falls away|Lost points|to{transform:translateY(90px) rotate(30deg);opacity:0}|from{opacity:0}|
+Stamped over|A firm new number|to{opacity:0}|from{transform:scale(2.4) rotate(-10deg);opacity:0}|
+Shrinks to the back|Depth between values|to{transform:scale(.4);opacity:0}|from{transform:scale(1.7);opacity:0}|
+Comes from behind|The other way round|to{transform:scale(1.7);opacity:0}|from{transform:scale(.4);opacity:0}|
+Wiped across|A clean swap|to{clip-path:inset(0 0 0 100%)}|from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}|
+Split and close|Opens in the middle|to{clip-path:inset(50% 0)}|from{clip-path:inset(50% 0)}to{clip-path:inset(0)}|
+Green flash up|Prices and odds rising|to{transform:translateY(-60%);opacity:0}|0%{transform:translateY(60%);opacity:0}40%{color:#2b8a3e}80%{color:#2b8a3e}|
+Red flash down|Prices and odds falling|to{transform:translateY(60%);opacity:0}|0%{transform:translateY(-60%);opacity:0}40%{color:#e03131}80%{color:#e03131}|
+Bounced in|Good news|to{transform:translateY(-110%);opacity:0}|0%{transform:translateY(-120%);opacity:0}50%{transform:none;opacity:1}70%{transform:translateY(-18%)}100%{transform:none}|
+Stretch swap|Tall, thin, new|to{transform:scaleY(0);transform-origin:50% 0}|from{transform:scaleY(0);transform-origin:50% 100%}|
+Ticks in steps|Clocks and counters|to{transform:translateY(-100%)}|from{transform:translateY(100%)}|.n{overflow:hidden}.n b{animation-timing-function:steps(4)!important}
+Leans and turns|A loose hinge|to{transform:rotate(-80deg);transform-origin:0 100%;opacity:0}|from{transform:rotate(80deg);transform-origin:0 100%;opacity:0}|
+Glitch swap|Signals and hacks|0%{transform:none}30%{transform:translateX(-10px) skewX(20deg)}60%{transform:translateX(8px) skewX(-20deg)}to{opacity:0}|0%{opacity:0;transform:translateX(12px) skewX(-20deg)}50%{opacity:1;transform:translateX(-6px) skewX(14deg)}|
+Badge spin|A count in a circle|to{transform:rotate(180deg) scale(0)}|from{transform:rotate(-180deg) scale(0)}|.n{background:var(--a);color:var(--b);border-radius:50%;width:112px;height:112px;place-items:center}
+#Fields
+Border colors in|Simple focus|.on .d{box-shadow:inset 0 0 0 4px var(--a)}
+Underline grows out|From the middle|.d{border-radius:0;background:none;box-shadow:0 3px 0 color-mix(in srgb,var(--f) 35%,transparent)}.d::after{content:"";position:absolute;inset:auto 0 -4px;height:5px;background:var(--a);transform:scaleX(0);transition:.35s}.on .d::after{transform:none}
+Label floats up|Saves space in forms|.d span{transform:translateY(10px)}.d b{opacity:0;transition:.2s .2s}.on .d span{transform:translateY(-3px) scale(.75);color:var(--a)}.on .d b{opacity:1}
+Label moves to the border|Set into the outline|.d{background:none;box-shadow:inset 0 0 0 3px var(--f)}.d span{transform:translateY(10px)}.d b{opacity:0;transition:.2s .2s}.on .d span{transform:translateY(-19px) scale(.8);background:var(--b);padding:0 8px}.on .d b{opacity:1}
+Glow around|Soft attention|.on .d{box-shadow:0 0 0 7px color-mix(in srgb,var(--a) 45%,transparent)}
+Widens to type|Search in a toolbar|.d{width:90px;overflow:hidden}.on .d{width:214px}.d b{white-space:nowrap}
+Icon to search bar|One round button opens up|.d{width:58px;border-radius:29px;overflow:hidden}.d *{opacity:0;white-space:nowrap}.on .d{width:214px}.on .d *{opacity:1;transition-delay:.25s}
+Lifts to focus|Above the rest|.on .d{transform:translateY(-7px);box-shadow:0 14px 22px #0004}
+Others step back|Only one field matters|.w::before,.w::after{content:"";display:block;width:214px;height:26px;border-radius:9px;background:var(--f);opacity:.8;transition:.35s}.w{gap:10px}.on::before,.on::after{opacity:.15;transform:scale(.94)}.on .d{transform:scale(1.05)}
+Tick on the end|This looks right|.d::after{content:"";position:absolute;right:22px;top:15px;width:10px;height:19px;border:solid var(--a);border-width:0 5px 5px 0;transform:rotate(45deg) scale(0);transition:.3s cubic-bezier(.3,1.8,.4,1)}.on .d::after{transform:rotate(45deg)}
+Password strength fills|From weak to strong|.d b{font-size:0}.d b::before{content:"••••••••";font-size:19px}.d::after{content:"";position:absolute;left:0;bottom:-15px;height:8px;width:20%;border-radius:4px;background:#e03131;transition:.7s}.on .d::after{width:100%;background:#2b8a3e}
+Dots reveal text|Show the password|.d b{filter:blur(8px);transition:.35s}.on .d b{filter:none}
+Counter fills|How much room is left|.d::after{content:"";position:absolute;right:14px;top:13px;width:32px;height:32px;border-radius:50%;background:conic-gradient(var(--a) var(--p),color-mix(in srgb,var(--f) 25%,transparent) 0);transition:--p .8s}.d::after{--p:15%}.on .d::after{--p:80%}
+Hint slides out|Help when you need it|.w::after{content:"At least 8 characters";font-size:14px;font-weight:700;transform:translateY(-22px);opacity:0;transition:.35s}.on::after{transform:translateY(10px);opacity:1}.d{z-index:1;background:var(--f);color:var(--b)}
+Cleared with a cross|Empty it again|.d::after{content:"×";position:absolute;right:14px;top:10px;font:700 26px sans-serif;transition:.3s}.on .d b{opacity:0;transform:translateX(-24px)}.d b{transition:.3s}.on .d::after{transform:rotate(180deg) scale(0)}
+Corners frame it|Technical forms|.d{border-radius:0}.d::before,.d::after{content:"";position:absolute;width:16px;height:16px;border:solid var(--a);transition:.3s}.d::before{left:8px;top:8px;border-width:4px 0 0 4px}.d::after{right:8px;bottom:8px;border-width:0 4px 4px 0}.on .d::before{left:-5px;top:-5px}.on .d::after{right:-5px;bottom:-5px}
+Fills with color|The whole field changes|.d::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--a);clip-path:inset(0 100% 0 0);transition:.45s}.on .d::before{clip-path:inset(0)}.d *{position:relative}.on .d{color:var(--b)}
+Suggestion ghosts in|Finish it with Tab|.d b::after{content:"-the-rest";opacity:0;margin-left:-4px;transition:.4s}.on .d b::after{opacity:.4;margin-left:0}
+Warning turns red|Caps lock, wrong format|.on .d{animation:wr .4s;box-shadow:inset 0 0 0 4px #e03131}@keyframes wr{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+Locked field|Not yours to edit|.d::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--f) 26%,transparent) 0 8px,transparent 8px 16px);opacity:0;transition:.4s}.on .d::after{opacity:1}.on .d *{opacity:.5}
+Grows for more text|Notes and comments|.d{height:56px}.on .d{height:112px}.d b{white-space:pre-line}
+Drops a list|Pick instead of type|.w::after{content:"";width:214px;height:0;margin-top:6px;border-radius:12px;background:repeating-linear-gradient(var(--f) 0 24px,color-mix(in srgb,var(--f) 82%,var(--b)) 24px 48px);transition:height .4s cubic-bezier(.3,1.2,.4,1)}.on::after{height:84px}
+#Progress
+Barber pole|Busy, no end known|i{width:100%;background:repeating-linear-gradient(45deg,var(--a) 0 14px,color-mix(in srgb,var(--a) 60%,var(--b)) 14px 28px);background-size:39.6px 100%;animation:bp .7s linear infinite}@keyframes bp{to{background-position:39.6px 0}}
+Bouncing block|Back and forth|i{width:30%;animation:bb 1s ease-in-out infinite alternate}@keyframes bb{to{transform:translateX(233%)}}
+Fast then slow|Honest about the last bit|i{animation:g 2.6s cubic-bezier(0,.9,.4,1) both}
+Three stops|Waits at each stage|i{animation:ts 3s both}@keyframes ts{0%{width:0}18%,35%{width:33%}52%,70%{width:66%}90%,100%{width:100%}}
+Shimmer on the fill|Still working|i{width:72%}i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:sf 1.3s infinite}@keyframes sf{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+Warms as it fills|Cold to hot|i{animation:g 2.4s both,wa 2.4s both}@keyframes wa{0%{background:#4dabf7}50%{background:#f08c00}100%{background:#e03131}}
+Turns green at the end|Done says so|i{animation:g 2s both,tg .3s 2s both}@keyframes tg{to{background:#2b8a3e}}
+Buffered and played|Two layers|i{animation:g 2.8s linear both}.t::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--f) 40%,transparent);transform-origin:0;animation:bu 2s both}@keyframes bu{from{transform:scaleX(0)}}
+Hairline at the top|Pages loading|.t{position:absolute;top:0;left:0;width:100%;height:6px;border-radius:0}i{border-radius:0;animation:g 2.2s cubic-bezier(.1,.8,.3,1) both}
+Dots light up|A row of ten|.t{background:none;-webkit-mask:radial-gradient(circle,#000 7px,transparent 7.5px) 0/20px 100%;mask:radial-gradient(circle,#000 7px,transparent 7.5px) 0/20px 100%;box-shadow:none}.t::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--f) 28%,transparent)}i{border-radius:0;animation:g 2.2s steps(10) both}
+Rising column|A tall meter|.t{width:58px;height:134px}i{width:100%!important;height:100%;transform-origin:50% 100%;animation:rc 2.2s cubic-bezier(.4,0,.2,1) both}@keyframes rc{from{transform:scaleY(0)}}
+Half circle|A dome filling up|.t{width:170px;height:85px;border-radius:85px 85px 0 0}i{left:0;top:0;width:170px!important;height:170px;border-radius:85px;background:conic-gradient(from -90deg,var(--a) 50%,transparent 0);animation:hc 2.2s cubic-bezier(.4,0,.2,1) both}@keyframes hc{from{transform:rotate(-180deg)}}.t::after{content:"";position:absolute;inset:26px 26px 0;border-radius:60px 60px 0 0;background:var(--b)}
+Pie closes|Slice by slice|.t{width:120px;height:120px;border-radius:50%}i{width:100%;border-radius:0;clip-path:circle(50%);background:conic-gradient(var(--a) 0 0);-webkit-mask:conic-gradient(#000 var(--p),transparent 0);mask:conic-gradient(#000 var(--p),transparent 0);animation:pc 2.4s steps(12) both}@keyframes pc{from{--p:0%}to{--p:100%}}
+Countdown empties|Time running out|i{width:100%;animation:ce 2.8s linear both}@keyframes ce{to{width:0}}
+Paused stripes|Stopped halfway|i{width:55%;background:repeating-linear-gradient(90deg,var(--a) 0 10px,transparent 10px 16px);animation:pz 1s steps(1) infinite}@keyframes pz{50%{opacity:.45}}
+Skips ahead|Big chunks arriving|i{animation:g 2.4s steps(5) both}
+Pulse at the tip|Where it is right now|.t{overflow:visible}i{animation:g 2.6s both;overflow:visible}i::after{content:"";position:absolute;right:-9px;top:-3px;width:28px;height:28px;border-radius:50%;background:var(--f);animation:pt .8s infinite alternate}@keyframes pt{to{transform:scale(1.35)}}
+Meets in the middle|Two sides at once|i{animation:mm 2.2s both}.t::after{content:"";position:absolute;right:0;top:0;height:100%;border-radius:11px;background:var(--f);animation:mm 2.2s both}@keyframes mm{from{width:0}to{width:50%}}
+Slants forward|A racing feel|.t{transform:skewX(-24deg);border-radius:4px}i{border-radius:0;animation:g 1.6s cubic-bezier(.7,0,.2,1) both}
+Bar into a line|Finished, then tidy|.t{animation:bl .4s 2.1s both}i{animation:g 2s both}@keyframes bl{to{height:4px}}
+Bar into a tick|Folds up when done|.t{animation:bt .4s 1.8s cubic-bezier(.5,0,.2,1) both}i{animation:g 1.7s both}@keyframes bt{to{width:64px;height:64px;border-radius:32px}}.t::after{content:"";position:absolute;left:26px;top:15px;width:12px;height:24px;border:solid var(--b);border-width:0 5px 5px 0;rotate:45deg;animation:bk .3s 2.2s both}@keyframes bk{from{scale:0}}
+Climbs in waves|Uneven but moving|i{animation:cw 3s both}@keyframes cw{0%{width:0}15%{width:22%}25%{width:25%}45%{width:58%}55%{width:60%}75%{width:84%}100%{width:100%}}
+#Themes
+Falls like a blind|Top to bottom|.7s cubic-bezier(.6,0,.2,1)|from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}
+Pours up from the taskbar|Bottom to top|.7s cubic-bezier(.6,0,.2,1)|from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}
+Left to right paint|A clean edge|.7s cubic-bezier(.6,0,.2,1)|from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}
+Opens from the center line|Both ways|.7s cubic-bezier(.6,0,.2,1)|from{clip-path:inset(0 50%)}to{clip-path:inset(0)}
+Opens top and bottom|Like an eye|.7s cubic-bezier(.6,0,.2,1)|from{clip-path:inset(50% 0)}to{clip-path:inset(0)}
+Circle from the middle|One round sweep|.8s cubic-bezier(.6,0,.2,1)|from{clip-path:circle(0)}to{clip-path:circle(80%)}
+Circle from the corner|From a settings button|.8s cubic-bezier(.6,0,.2,1)|from{clip-path:circle(0 at 100% 0)}to{clip-path:circle(150% at 100% 0)}
+Diamond spreads|Four straight sides|.8s cubic-bezier(.6,0,.2,1)|from{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%)}to{clip-path:polygon(50% -60%,160% 50%,50% 160%,-60% 50%)}
+Slanted curtain|A diagonal edge|.8s cubic-bezier(.6,0,.2,1)|from{clip-path:polygon(0 0,0 0,-50% 100%,-50% 100%)}to{clip-path:polygon(0 0,150% 0,100% 100%,-50% 100%)}
+Corner to corner|From bottom left|.8s cubic-bezier(.6,0,.2,1)|from{clip-path:polygon(0 100%,0 100%,0 100%)}to{clip-path:polygon(0 -110%,210% 100%,0 100%)}
+Soft edge sweep|No hard line|1s ease-in-out|from{-webkit-mask:linear-gradient(100deg,#000 40%,#0000 60%) 100% 0/300% 100%;mask:linear-gradient(100deg,#000 40%,#0000 60%) 100% 0/300% 100%}to{-webkit-mask:linear-gradient(100deg,#000 40%,#0000 60%) 0 0/300% 100%;mask:linear-gradient(100deg,#000 40%,#0000 60%) 0 0/300% 100%}
+Slow blend|Barely noticed|.9s ease|from{opacity:0}
+Chunks fall in|Stepped wipe|.7s steps(6)|from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}
+Panel slides over|The new look covers the old|.6s cubic-bezier(.3,1,.3,1)|from{transform:translateX(100%)}
+Panel drops over|From above|.6s cubic-bezier(.3,1,.3,1)|from{transform:translateY(-100%)}
+Turns like a page|From the left edge|.7s cubic-bezier(.4,0,.2,1)|from{transform:perspective(700px) rotateY(-90deg);transform-origin:0 50%}
+Flash and settle|Bright for a moment|.7s ease-out|from{filter:brightness(4);opacity:0}
+Clock hand sweep|Around the dial|.9s cubic-bezier(.5,0,.3,1)|from{--p:0%}to{--p:100%}
+Zooms up through|From inside the old one|.6s cubic-bezier(.3,1,.3,1)|from{transform:scale(.3);opacity:0;border-radius:40px}
+Lamp flickers on|A tube light starting|.8s steps(1)|0%{opacity:0}15%{opacity:1}25%{opacity:0}45%{opacity:1}55%{opacity:.3}70%{opacity:1}
+Star opens|Pointed edges|.9s cubic-bezier(.6,0,.2,1)|from{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%)}to{clip-path:polygon(50% -200%,130% -30%,300% 50%,130% 130%,50% 300%,-30% 130%,-200% 50%,-30% -30%)}
+Three doors|Strips one after another|.8s cubic-bezier(.6,0,.2,1)|from{clip-path:polygon(0 100%,0 100%,33% 100%,33% 160%,66% 160%,66% 220%,100% 220%,100% 100%)}to{clip-path:polygon(0 100%,0 0,33% 0,33% 0,66% 0,66% 0,100% 0,100% 100%)}
+#Dialogs
+Scale and fade|Safe everywhere|.25s cubic-bezier(.2,.9,.2,1)|from{transform:scale(.92);opacity:0}|to{transform:scale(.92);opacity:0}
+Springs up|Friendly pop-ups|.55s cubic-bezier(.3,1.8,.4,1)|from{transform:scale(.6);opacity:0}|to{transform:scale(.8);opacity:0}
+Rises and sinks|From the bottom edge|.45s cubic-bezier(.2,1,.3,1)|from{transform:translateY(170px)}|to{transform:translateY(170px)}
+Drops from the title bar|Attached to the window|.4s cubic-bezier(.2,1,.3,1)|from{transform:translateY(-150px)}|to{transform:translateY(-150px)}
+Unfolds down|Paper sheet|.45s cubic-bezier(.2,.9,.3,1)|from{transform:perspective(600px) rotateX(-90deg);transform-origin:50% 0}|to{transform:perspective(600px) rotateX(-90deg);transform-origin:50% 0;opacity:0}
+Falls back flat|Tips away when closed|.4s ease-out|from{transform:perspective(600px) rotateX(60deg);opacity:0}|to{transform:perspective(600px) rotateX(-70deg);transform-origin:50% 100%;opacity:0}
+Slides in from the side|Settings panel|.4s cubic-bezier(.2,1,.3,1)|from{transform:translateX(230px)}|to{transform:translateX(230px)}
+Out of the button|Grows from where you clicked|.4s cubic-bezier(.3,1.2,.4,1)|from{transform:scale(.05);transform-origin:86% 118%;opacity:.4}|to{transform:scale(.05);transform-origin:86% 118%;opacity:0}
+Line, then box|Opens like an old screen|.5s cubic-bezier(.5,0,.2,1)|0%{transform:scale(0,.02)}50%{transform:scale(1,.02)}100%{transform:none}|50%{transform:scale(1,.02)}to{transform:scale(0,.02)}
+Comes into focus slowly|Calm questions|.5s ease-out|from{filter:blur(14px);opacity:0}|to{filter:blur(14px);opacity:0}
+Heavy landing|Serious warnings|.35s cubic-bezier(.5,0,.8,1)|0%{transform:scale(1.6);opacity:0}80%{transform:scale(.96)}|to{opacity:0}
+Hangs from above|Swings when it lands|.9s cubic-bezier(.3,1.8,.5,1)|from{transform:rotate(-20deg) translateY(-160px);transform-origin:50% -60px}|to{transform:translateY(-190px)}
+Shuffles over|Pushed in from the left|.5s cubic-bezier(.3,1.3,.4,1)|from{transform:translateX(-230px) rotate(-8deg)}|to{transform:translateX(230px) rotate(8deg)}
+Shutters open|From the middle out|.4s cubic-bezier(.4,0,.2,1)|from{clip-path:inset(50% 0)}to{clip-path:inset(0)}|to{clip-path:inset(50% 0)}
+Drawn open sideways|Two curtains|.45s cubic-bezier(.4,0,.2,1)|from{clip-path:inset(0 50%)}to{clip-path:inset(0)}|to{clip-path:inset(0 50%)}
+Round reveal|A growing circle|.5s cubic-bezier(.4,0,.2,1)|from{clip-path:circle(0)}to{clip-path:circle(100%)}|to{clip-path:circle(0)}
+Card turns to you|Shows its face|.5s cubic-bezier(.3,1.2,.4,1)|from{transform:perspective(700px) rotateY(80deg);opacity:0}|to{transform:perspective(700px) rotateY(-80deg);opacity:0}
+Shakes no|When you must answer|.7s linear|0%{transform:scale(.9);opacity:0}30%{transform:none;opacity:1}48%{transform:translateX(-10px)}64%{transform:translateX(10px)}80%{transform:translateX(-5px)}100%{transform:none}|to{opacity:0}
+Steps in|Low frame, retro|.4s steps(4)|from{transform:scale(.2)}|to{transform:scale(.2);opacity:0}
+Floats up and away|A light goodbye|.4s ease-out|from{transform:translateY(24px);opacity:0}|to{transform:translateY(-60px);opacity:0}
+Sucked into the corner|Minimised on close|.3s ease-out|from{transform:scale(.9);opacity:0}|to{transform:translate(90px,80px) scale(.05);opacity:0}
+Stretch into shape|Wide, tall, right|.6s cubic-bezier(.3,1.5,.4,1)|0%{transform:scale(1.4,.1);opacity:0}50%{transform:scale(.92,1.12);opacity:1}|to{transform:scale(1.3,0)}
+`);
+
+/* Batch 8: more app scenes */
+boards(`
+#Amplite
+Crossfade overlaps|One song fading under the next|20,40,120,40,10 a mv.4/-10/0;100,96,120,40,10 f gx.6 l;100,84,40,8,4 o fade.9;60,146,120,20,10 g:4_sec up1.1
+Sleep timer moon|Music stopping after a while|80,24,80,80,c f:@moon pop.2;40,124,160,10,5 g;40,124,160,10,5 a l gx0 sz.7/.1/1/1.4;100,144,40,18,9 f:Off pop2.2
+Queue drops in|Adding a song to play next|24,20,192,30,8 f;24,58,192,30,8 a drop.4;24,96,192,30,8 d;24,134,192,30,8 d;34,66,14,14,c w pop1.1
+Gapless joint|Albums that never stop|10,70,110,36,0 f lf.1;120,70,110,36,0 a rt.1;116,56,8,64,4 w gy.6 out1.1;20,124,200,6,3 k gx1
+Repeat one badge|Looping a single song|76,30,88,88,c f:@redo spin.3/.7;140,20,34,34,c a:1 pop1
+Lyrics follow along|The current line lights up|40,20,160,14,7 d *5/0/28;40,48,160,14,7 a fade.3 out.9;40,76,160,14,7 a fade.9 out1.5;40,104,160,14,7 a fade1.5
+Device picker plays there|Sending music to another speaker|24,60,50,50,14 a:@note mv.5/142/0 ;166,60,50,50,14 Lf;84,82,70,6,3 g;60,130,120,22,11 k:On_speaker pop1.2
+#Breaker
+Breaker row resets|Switches coming back one by one|30,40,30,80,6 f *5/38/0;36,84,18,30,3 r *5/38/0;36,46,18,30,3 k fade.4 *5/38/0/.15;36,84,18,30,3 f fade.4 *5/38/0/.15
+Fuse blows|An app pulled too much|30,82,70,8,2 f;140,82,70,8,2 f;96,66,48,40,10 a out.7;96,66,48,40,10 Lr fade.7;108,30,24,24 n:@bolt zoom.7 shk.9
+Auto trip on game start|Clearing the way for a game|20,40,70,70,12 f:@pad hit.3;110,30,50,14,4 a outd.6;110,52,80,14,4 a outd.7;110,74,40,14,4 a outd.8;110,96,66,14,4 a outd.9;110,124,90,22,11 k:Clear pop1.3
+Protected app shrugs|An app you never want cut|80,30,80,80,16 f:@shield;20,60,30,20,4 r mv.3/40/0/.3 mv.6/-10/30/.4 out.9;60,130,120,22,11 k:Protected pop1
+Memory comes back|Freed memory pouring in|60,30,120,100,12 g;60,30,120,100,12 a e sz.3/1/.4/1;60,30,120,3,0 f;84,140,72,24,12 k:+900_MB pop1.2
+Group switch ganged|One handle for several apps|40,40,40,70,6 f *3/60/0;50,76,20,28,3 a mv.5/0/-30/.2 *3/60/0;40,54,160,8,4 w gx.2
+Current meter relaxes|Load dropping after a cut|60,20,120,120,c f;70,30,100,100,c b;117,40,6,44,3 a e rot0/60/.01 rot.5/-40/.8;110,72,20,20,c f;80,144,80,20,10 k:Low pop1.3
+#Caption
+Slang spelled right|Learning a word you taught it|30,50,180,40,10 f;46,64,60,12,6 r out.8;46,64,86,12,6 k wipe.9;150,110,56,26,13 a:Learned pop1.2
+Speaker name tags|Who said what|20,30,50,18,9 a:Ann lf.1;78,30,130,18,6 f gx.3;20,70,50,18,9 o:Ben lf.6;78,70,110,18,6 f gx.8;20,110,50,18,9 a:Ann lf1.1;78,110,90,18,6 f gx1.3
+Quiet scene label|Sounds described in brackets|20,20,200,90,10 f:@vol;60,124,120,26,6 d:[door_creaks] up.6;28,30,40,40,c La ring.4
+Caption box drags|Moving words out of the way|14,14,212,140,12 g;50,112,140,28,8 f mv.4/0/-86/.7;64,122,112,8,4 w mv.4/0/-86/.7;176,130,18,18 n:@ptr mv.4/0/-86/.7
+Language pair arrows|Heard in one, shown in another|24,50,70,50,14 f:ES;146,50,70,50,14 a:EN pop.9;104,62,32,26 n:@right alt.2/8/0/.6;50,120,140,12,6 a wipe1.1
+Confidence shades|Unsure words shown lighter|24,50,60,16,8 f fade.1;90,50,40,16,8 d fade.3 col1.1/f;136,50,70,16,8 f fade.5;24,80,90,16,8 f fade.7;120,80,50,16,8 g fade.9 col1.3/f
+Meeting notes export|A transcript leaving as a file|40,20,100,120,8 w mv.7/-10/0;54,36,70,7,3 f gx.1 *6/0/16/.07;150,60,60,60,12 a:@down pop1
+#Chassis
+RGB cable sleeves|Choosing cable colors|40,20,12,120,6 f col.3/a;64,20,12,120,6 f col.4/a;88,20,12,120,6 f col.5/a;112,20,12,120,6 f col.6/a;136,20,12,120,6 f col.7/a;160,20,12,120,6 f col.8/a;30,70,150,14,4 d
+Radiator bolts on|Mounting a radiator at the top|40,60,160,90,10 Lf;50,20,140,26,6 a mv.3/0/46;58,24,18,18,c f:@fan mv.3/0/46 *4/34/0;44,70,10,10,c w pop.9;186,70,10,10,c w pop1
+Price total counts|What the build costs|30,30,180,20,6 g *3/0/28;30,30,90,20,6 f gx.2;30,58,130,20,6 f gx.4;30,86,60,20,6 f gx.6;70,124,100,30,15 a:$1,840 pop1
+Glass panel swings|Opening the side of the case|50,20,130,130,8 f;64,34,102,102,4 d;100,60,30,30,4 a;50,20,130,130,8 W l sz.4/.12/1
+Sticks click in|Seating memory|60,120,120,14,3 f;70,20,16,100,3 a mv.2/0/0 dn.2 bump.7;98,20,16,100,3 a dn.4 bump.9;126,20,16,100,3 a dn.6 bump1.1;154,20,16,100,3 a dn.8 bump1.3
+Bottleneck pinch|One part holding back another|20,60,80,40,8 k;140,60,80,40,8 k;98,70,44,20,2 o;98,70,44,20,2 k fade1;30,72,12,12,c w run0/170/0/1.2;80,120,80,24,12 o:Slow out1;80,120,80,24,12 k:Even fade1
+Wall mount turn|Turning the case on its side|80,30,80,110,10 f rot.4/-90/.6;96,46,48,40,6 a:@chip rot.4/-90/.6;30,150,180,6,3 d
+#Cinder
+Continue playing first|The game you left waiting|14,20,130,130,12 a zoom.1;154,20,70,60,10 d rt.3;154,90,70,60,10 d rt.4;28,112,60,24,12 w:Play pop.7;28,142,100,4,2 w gx.9
+Almost there trophy|Achievements close to done|30,30,56,56,14 f:@trophy;100,40,110,12,6 g;100,40,110,12,6 a l sz.3/.92/1;100,62,60,10,5 d;60,116,120,24,12 o:1_to_go pop1 pulse1.4
+Random pick spins|Let Cinder choose|90,10,60,40,8 f mv.3/0/60/.2 out.5;90,10,60,40,8 d fade.5 mv.5/0/60/.2 out.7;80,54,80,64,10 a:@star zoom.8;60,136,120,22,11 f:Play_this up1.1
+Year of play lights|A calendar of sessions|14,40,10,10,2 g *20/10.6/0;14,52,10,10,2 g *20/10.6/0;14,64,10,10,2 g *20/10.6/0;24.6,40,10,10,2 a pop.3 *6/31.8/0/.1;14,52,10,10,2 o pop.4 *5/42.4/0/.1;35.2,64,10,10,2 a pop.5 *4/53/0/.1;60,100,120,30,15 f:214_days up1.1
+Theme maker swatches|Making your own look|14,20,110,130,12 b;14,20,110,130,12 f;26,34,60,10,5 w;26,54,86,40,8 d col.5/o col1.1/k col1.7/p;140,30,36,36,10 o hit.5;184,30,36,36,10 k hit1.1;140,74,36,36,10 p hit1.7;184,74,36,36,10 a
+Friend is in game|Someone you could join|40,30,70,70,c f:@user;94,82,20,20,c k pulse.3;130,44,80,40,10 a:@pad rt.4;70,122,100,26,13 k:Join pop.9
+Couch mode wakes|First press on a controller|80,90,80,56,20 f:@pad hit.3;30,14,60,60,10 d;30,14,60,60,10 a zoom.7;98,14,50,60,10 d zoom.8;156,14,50,60,10 d zoom.9
+#Downtime
+Solitaire auto finish|Cards flying to their piles|20,20,40,54,6 k *4/54/0;20,110,40,54,6 w mv.3/0/-90/.3;74,110,40,54,6 w mv.5/0/-90/.3;128,110,40,54,6 w mv.7/0/-90/.3;182,110,40,54,6 w mv.9/0/-90/.3
+Word chain links|Letters joining up a word|30,60,40,40,c f:W;80,90,40,40,c f:O;130,60,40,40,c f:R;180,90,40,40,c f:D;56,82,38,6,3 a rot0/32/.01 gx.3;106,82,38,6,3 a rot0/-32/.01 gx.6;156,82,38,6,3 a rot0/32/.01 gx.9;80,142,100,22,11 k:+12 pop1.3
+Memory pair stays|Two cards that match|50,40,60,80,8 f out.5;130,40,60,80,8 f out.8;50,40,60,80,8 a:@heart flip.5;130,40,60,80,8 a:@heart flip.8;50,40,60,80,8 Lk ring1.3;130,40,60,80,8 Lk ring1.3
+Mine flagged|Marking a square|45,20,30,30,4 f *5/32/0;45,52,30,30,4 f *5/32/0;45,84,30,30,4 f *5/32/0;45,116,30,30,4 f *5/32/0;109,52,30,30,4 a drop.4;112,55,24,24 w:@pin pop.9
+Tower stacks high|Dropping blocks as straight as you can|80,130,80,18,3 f;84,110,76,18,3 a dn.2;88,90,72,18,3 o dn.5;86,70,70,18,3 p dn.8;104,50,60,18,3 k dn1.1;164,50,14,18,3 k outd1.5;90,16,60,22,11 f:5_high pop1.5
+Best time beaten|A new record|60,20,120,40,20 f:2:41 out.7;60,20,120,40,20 a:2:18 flip.8;50,90,30,50,4 d;100,74,40,66,4 o gy.9;160,104,30,36,4 d;110,64,20,16 n:@crown drop1.1
+Undo hearts empty|Hints left in a game|50,50,40,40 r:@heart *3/50/0;150,50,40,40 b fade.6;150,50,40,40 d:@heart fade.6;80,116,80,24,12 f:2_left up.9
+#Drift
+Sleeping tab z's|A tab resting to save memory|20,40,200,34,10 f;32,48,18,18,5 a col.6/d;60,53,90,8,4 w col.6/d;150,20,16,16 n:z run.6/20/-20/1.6;164,30,12,12 n:z run1/20/-20/1.6;70,110,100,24,12 k:-180_MB pop1.3
+Private window wash|Going dark for a private tab|14,14,212,148,12 w;14,14,212,148,12 f wipe.4/.8;28,26,140,18,9 d;100,70,40,40,c p:@lock pop1
+Address morphs|A long address folding to its site|20,30,200,36,18 w;36,42,150,12,6 d out.7;36,42,70,12,6 a wipe.7;180,38,22,22 k:@lock pop1
+Close all sweep|Many tabs going at once|20,20,200,20,6 f outx.4 *6/0/24/.07;90,70,60,60,c a:@x pop1.1
+Bookmark flies|Saving a page to its folder|100,70,40,40 n:@star mv.4/76/-56/.6 sz.4/.6/.6 out1;170,10,50,34,8 f:@folder bump1.1;20,60,140,100,10 W
+Reader page rises|Only the words|14,14,212,148,12 g;28,26,60,40,6 d out.5;96,26,110,10,5 d out.5;50,30,140,132,10 w up.6;66,46,70,10,5 f gx.9;66,66,108,6,3 d gx1 *5/0/14/.05
+Site glow|The window picking up a site's color|10,10,220,156,16 Lf out.5;10,10,220,156,16 Lo fade.5 out1.3;10,10,220,156,16 Lp fade1.3;20,20,200,20,8 g;20,48,200,108,10 o fade.5 out1.2;20,48,200,108,10 p fade1.3
+#Driftcord
+Soundboard hits|Quick sounds in a call|30,24,54,40,10 f *3/62/0;30,72,54,40,10 f *3/62/0;92,24,54,40,10 a hit.4;154,72,54,40,10 o hit.8;30,130,8,26,4 a eqz.4 *15/12.5/0/.04
+Pinned message drops|Something worth keeping|20,60,200,40,12 W;34,74,130,10,5 f;180,20,30,30 a:@pin drop.4;20,60,200,40,12 La fade1
+Gif search tiles|Picking something funny|20,16,200,26,13 w;32,25,60,8,4 f gx.2;20,52,96,50,8 a up.5;124,52,96,70,8 o up.6;20,110,96,54,8 p up.7;124,130,96,34,8 k up.8
+Status ring colors|Online, away, busy|80,24,80,80,c f:@user;136,82,26,26,c k col.7/o col1.4/r;76,20,88,88,c Lk out.7;76,20,88,88,c Lo fade.7 out1.4;76,20,88,88,c Lr fade1.4;70,130,100,22,11 f:Online out.7;70,130,100,22,11 f:Away fade.7 out1.4;70,130,100,22,11 f:Busy fade1.4
+Server strip snaps|Moving a server in the list|20,14,40,40,12 f mv.5/0/48;20,62,40,40,12 f mv.5/0/48;20,110,40,40,12 a mv.4/0/-96;76,14,150,140,12 W;88,28,80,10,5 f *5/0/22
+Rust core quick|The lighter, faster rebuild|30,40,180,16,8 g;30,40,180,16,8 d gx.2/2;30,80,180,16,8 g;30,80,180,16,8 a gx.2/.5;180,104,30,30 n:@bolt pop.8
+Plugin toggles on|Adding an extra|60,30,60,60,12 f;120,30,60,60,12 a rt.3 bump.8;112,50,16,20,8 f fade.8;80,116,80,30,15 g;84,120,22,22,c w mv1/50/0;80,116,80,30,15 Lk fade1.1
+#Ember
+Fan curve hugs heat|Speed following temperature|20,140,200,4,2 f;20,120,60,6,3 d rot0/-10/.01 gx.2 l;78,108,60,6,3 d rot0/-26/.01 gx.4 l;132,80,70,6,3 d rot0/-40/.01 gx.6 l;24,110,18,18,c a mv.3/50/-10/.3 mv.6/104/-34/.3 mv.9/158/-78/.4
+Tray number warms|The temperature in the tray|0,130,240,46,0 f;150,138,50,30,8 k:48 out.6;150,138,50,30,8 o:67 fade.6 out1.2;150,138,50,30,8 r:84 fade1.2 shk1.4;60,40,120,60,14 W up1.4
+Power plan dial|Quiet, balanced or full power|70,20,100,100,c f;116,28,8,42,4 a e rot0/-60/.01 rot.5/0/.3 rot1.1/60/.3;60,134,120,24,12 f:Full_power fade1.2
+Top apps heat list|What is making it hot|20,24,200,30,8 W *4/0/34;30,34,10,10,c r *1/0/0;30,68,10,10,c o;30,102,10,10,c k;30,136,10,10,c k;50,34,150,10,5 r gx.2;50,68,100,10,5 o gx.35;50,102,50,10,5 k gx.5;50,136,30,10,5 k gx.65
+Idle embers settle|Cooling down after a game|60,120,120,30,15 f;80,100,14,14,c r bob0/1.4 col1/d;110,90,18,18,c o bob.3/1.6 col1.3/d;144,102,12,12,c a bob.6/1.2 col1.6/d
+Sensor renamed|Your own names for sensors|30,30,30,40,8 f:@flame;72,34,130,30,8 w;84,44,60,10,5 d outx.5;84,44,90,10,5 a wipe.9;72,90,130,12,6 g;72,90,80,12,6 o gx1.2
+Peak marker stays|The hottest it has been|30,70,180,24,12 g;30,70,150,24,12 o l gx.2 sz1.1/.6/1;178,60,4,44,2 r fade.8;156,30,48,24,12 r:91 pop1
+#Faderly
+Fine control with Shift|Small, exact steps|116,20,10,130,5 g;100,60,42,22,6 a mv.4/0/6/.1 mv.6/0/12/.1 mv.8/0/18/.1;24,120,60,30,8 w:Shift hit.2;160,60,50,24,12 f:62 pop1
+New app slides a fader in|Something starts playing|20,30,40,116,10 f;68,30,40,116,10 f;116,30,40,116,10 f;164,30,56,116,10 a rt.5;186,46,10,80,5 w fade.8;176,70,30,14,4 f gy1
+Peak light blinks|Too loud for a moment|60,20,20,18,3 g *1/0/0;60,42,20,18,3 o eqz0/.6 *1/0/0;60,64,20,18,3 k *5/0/22;60,20,20,18,3 r blink0/.7;110,60,90,50,14 f;122,80,66,8,4 r wipe.4
+Fade out softly|Stopping without a cut|24,60,12,60,5 a eqz0/.6 *8/25/0/.07;14,50,212,80,0 b l gx.9/1.2;80,140,80,22,11 f:Faded pop1.7
+Scene buttons recall|Whole mixes in one press|20,20,60,30,8 f:Game hit.3;90,20,60,30,8 f:Call;160,20,60,30,8 f:Late;40,70,10,90,5 g *4/50/0;28,120,34,16,4 a mv.5/0/-40;78,120,34,16,4 a mv.6/0/-10;128,120,34,16,4 a mv.7/0/-50;178,120,34,16,4 a mv.8/0/-24
+Two outputs at once|Speakers and headset together|90,20,60,44,12 a:@note;30,100,60,50,12 f:@vol pop.7;150,100,60,50,12 f:@ear pop.9;62,76,60,5,2 k rot0/-40/.01 gx.4;122,76,60,5,2 k rot0/40/.01 gx.6
+Balance beam levels|Evening out loud and quiet apps|60,100,120,8,4 f rot0/-14/.01 rot.6/0/.6;70,60,34,34,8 a mv.6/0/6;140,60,34,34,8 o mv.6/0/6;112,108,16,40,3 d
+#Foyer
+Pages dot along|Moving through pages of apps|30,30,40,40,12 f mv.5/-220/0 *4/47/0;250,30,40,40,12 a mv.5/-220/0 *4/47/0;94,120,10,10,c d *3/20/0;94,120,10,10,c a mv.5/20/0
+Unread dots on tiles|Apps that want you|24,30,54,54,12 f:@chat;93,30,54,54,12 f:@cal;162,30,54,54,12 f:@bell;66,22,22,22,c r:3 pop.4;204,22,22,22,c r:1 pop.7;24,110,192,8,4 g;24,110,80,8,4 a gx.9 l
+Typing jumps straight in|Start typing, no click needed|80,130,24,24,5 w:p hit.2;108,130,24,24,5 w:h hit.35;136,130,24,24,5 w:o hit.5;20,20,200,34,17 f up.3;34,30,14,14 N:@find;30,66,180,44,12 a up.8
+Recent files strip|Back to what you were doing|20,20,60,70,8 f:@file lf.1;90,20,60,70,8 a:@film lf.2;160,20,60,70,8 f:@note lf.3;20,104,200,8,4 g;20,104,60,8,4 a mv.8/140/0/.6
+Power menu fans|Sleep, restart, shut down|100,110,40,40,c f:@bolt hit.2;30,60,44,44,c a:@moon pop.4;98,30,44,44,c o:@redo pop.5;166,60,44,44,c r:@x pop.6
+Tiles resize|Small, wide and tall|20,20,60,60,10 f;86,20,60,60,10 a l t sz.5/2.23/1;152,20,68,60,10 f out.4;20,88,60,60,10 f;86,88,134,60,10 d
+Start key greets|The menu under your key|100,130,40,34,8 w:@grid hit.2;30,14,180,104,14 f up.4;44,28,28,28,8 a pop.7 *5/31/0/.05;44,66,28,28,8 d pop.9 *5/31/0/.05
+#Fullcourt
+Lottery balls drawn|The draft order coming out|60,16,120,90,45 Lf;84,60,18,18,c o alt0/8/-20/.5;110,70,18,18,c a alt.1/-10/-26/.6;136,58,18,18,c f alt.2/6/-16/.5;104,104,32,32,c a:1 drop.8;60,146,120,18,9 k:First_pick up1.4
+Bracket fills forward|A team moving on|20,30,50,18,5 a;20,56,50,18,5 d;20,100,50,18,5 f;20,126,50,18,5 d;95,43,50,18,5 a rt.4;95,113,50,18,5 f rt.6;170,78,54,24,7 a pop1;72,50,20,4,2 a gx.3;148,60,20,4,2 a gx.9
+Crunch time glow|Close, and nearly over|50,30,140,80,14 f;60,46,50,36 N:98;130,46,50,36 N:97;50,30,140,80,14 Lr pulse0/.8;80,124,80,24,12 r:0:41 blink0/1
+Trade swaps players|Two teams, one deal|30,40,60,60,c f:@user mv.5/120/0/.6;150,40,60,60,c a:@user mv.5/-120/0/.6;96,120,48,30,15 k:@swap pop1.1
+Timeouts burn|Timeouts left for each side|30,40,26,10,5 a *5/36/0;174,40,26,10,5 b fade.5;174,40,26,10,5 d fade.5;138,40,26,10,5 b fade1;138,40,26,10,5 d fade1;60,80,120,50,12 f;80,94,80,22 N:3_left bump1.1
+Rookie card shines|A first look at a draft pick|70,16,100,136,10 f flip.1;80,28,80,70,6 a flip.1;102,42,36,36 N:@user fade.5;84,110,70,10,5 w gx.7;70,16,20,136,0 W run.9/90/0/.8 out1.6
+Triple double boxes|Three stats hitting ten|20,60,60,60,12 f:9 out.5;20,60,60,60,12 a:10 flip.5;90,60,60,60,12 f:9 out.8;90,60,60,60,12 a:10 flip.8;160,60,60,60,12 f:9 out1.1;160,60,60,60,12 a:10 flip1.1;60,136,120,20,10 k:Triple pop1.5
+#Gridline
+Typical floors stamp|One floor counted many times|60,120,120,24,4 a;60,92,120,24,4 a dn.4;60,64,120,24,4 a dn.6;60,36,120,24,4 a dn.8;190,70,40,30,15 k:x4 pop1.2
+Bid total stacks|Divisions adding to a number|80,120,80,22,3 f up.1;80,96,80,22,3 a up.3;80,72,80,22,3 o up.5;80,48,80,22,3 k up.7;60,14,120,28,14 f:$482,600 pop1.1
+Curved wall traced|Measuring along an arc|50,30,140,140,c Lf;50,30,140,140,c La wipe.3/1.2;40,100,160,76,0 b;44,92,14,14,c w pop.2;182,92,14,14,c w pop1.3;80,112,80,26,13 k:42'_arc pop1.5
+Door swing counted|Each door ticked off|30,40,50,50,0 Lf *3/65/0;30,40,50,5,2 a l rot.3/35 *3/65/0/.25;60,112,120,28,14 k:3_doors pop1.2
+Scale bar checks|Proving the drawing's scale|30,80,180,8,0 f;30,70,4,28,0 f;118,70,4,28,0 f;206,70,4,28,0 f;30,56,90,10,5 a gx.3;74,120,92,24,12 k:20'_exact pop1
+Sheets side by side slider|Old plan against new|20,20,200,130,4 w;40,40,80,60,0 Lf;20,20,200,130,4 a wipe.4/1;40,40,120,60,0 Lw wipe.4/1;118,14,4,142,2 f mv0/-98/0/.01 mv.4/102/0/1
+Export lands in Excel|Quantities leaving for a spreadsheet|20,40,70,80,6 a:@crop;150,30,70,100,6 k;158,42,54,12,2 w fade.8 *5/0/16/.1;96,76,46,6,3 f gx.4;126,70,16,18 n:@right fade.6
+#Halo
+Scroll wheel notches|Clicky or smooth scrolling|90,20,60,130,30 f;110,40,20,50,10 a;114,46,12,4,2 w run0/0/40/.5;114,56,12,4,2 w run.1/0/30/.5;170,70,50,26,13 k:Free pop1
+Side button assigned|Giving a button a job|70,20,90,130,44 f;60,60,16,26,6 a hit.3;60,92,16,26,6 d;150,50,76,30,15 w:Copy lf.6;80,72,70,4,2 a gx.4
+Lift height rises|When tracking stops|60,120,120,8,4 d;80,60,80,50,24 f mv.4/0/-24/.6;112,108,16,12,4 r out.8;170,70,40,24,12 a:2_mm pop1.1
+Quiet clicks|Silent buttons for late nights|70,30,100,120,44 f:@mouse;40,30,30,30,c Lf ring0/1 out.9;150,16,54,54,c d:@moon pop1
+Hotkey swaps profile|Changing without opening the app|40,24,54,34,8 w:Ctrl hit.3;102,24,34,34,8 w:2 hit.45;40,84,160,50,14 f;54,98,22,22,6 a:@mouse;88,104,90,10,5 w out.7;88,104,70,10,5 o wipe.8
+Topping up on the desk|Charging while you keep working|80,20,80,110,40 f;106,50,28,56,8 d;106,50,28,56,8 k e sz0/1/.2/.01 sz.4/1/1/1.6;117,130,6,40,3 f gy.2 e;106,24,28,22 N:@bolt pulse
+Surface calibrated|Teaching it your mouse pad|30,30,180,110,14 g;60,60,50,60,24 f alt0/70/0/1.6;40,40,160,4,2 a fade.4 *5/0/22/.25;90,148,60,18,9 k:Set pop1.7
+#Hangar
+What's new cards deal|Every app's latest notes|60,30,120,90,12 f mv.3/-14/10;60,30,120,90,12 d mv.5/0/0;60,30,120,90,12 a dn.7;76,46,60,10,5 w gx1;76,66,88,7,3 w gx1.1 *3/0/14
+Bulk backup sweeps|Saving every app's settings|24,30,40,40,10 f *4/50/0;24,80,40,40,10 f *4/50/0;24,30,40,40,10 k fade.3 *4/50/0/.1;24,80,40,40,10 k fade.7 *4/50/0/.1;70,136,100,24,12 k:Saved pop1.3
+Runway clears an update|An app landing with its new version|0,130,240,8,0 f;10,132,20,4,2 w *8/30/0;30,20,44,44,12 a mv.3/90/66/.8 ;150,60,60,24,12 k:v2.1 pop1.2
+App hides away|Tucking one out of the list|30,50,50,50,12 f;95,50,50,50,12 a out.7;160,50,50,50,12 f mv.8/-65/0;104,60,32,32 n:@eye fade.4 out.8;80,124,80,22,11 d:Hidden up1
+Theme preview strip|Trying looks across the suite|20,24,200,90,12 f col.6/k col1.2/p;34,38,60,10,5 w;34,58,172,40,8 W;60,130,24,24,c f hit0;108,130,24,24,c k hit.5;156,130,24,24,c p hit1.1
+Size on disk stacks|How much room the apps take|50,40,140,14,3 f gx.1;50,58,110,14,3 a gx.2;50,76,80,14,3 o gx.3;50,94,60,14,3 k gx.4;50,112,30,14,3 p gx.5;80,138,80,24,12 f:310_MB pop1
+Uninstall taxi out|An app leaving the hangar|20,20,200,110,14 Lf;80,60,40,40,10 f;130,60,40,40,10 a mv.5/0/-6/.2 outx.8;0,140,240,6,3 f
+#Haul
+Tonight's queue waits|Downloads that start while you sleep|180,16,40,40,c w:@moon pop.2;20,30,140,24,8 f;20,62,140,24,8 f;20,94,140,24,8 f;28,38,10,10,c o blink.3/1 *3/0/32;60,136,120,24,12 a:1_to_6_AM up1
+Into your cloud|A link going straight to debrid|30,90,60,40,10 f:@link mv.3/70/-20/.6 out.9;110,30,90,60,24 a:@cloud bump.9;176,24,26,26,c k:@check pop1.2
+Extracting files hop|Unpacking an archive|24,60,60,70,8 o;50,60,8,70,0 f;160,60,60,70,8 f:@folder;80,40,24,30,3 w:@file mv.3/90/20/.5 out.8;80,40,24,30,3 w:@file fade.7 mv.8/90/20/.5 out1.3;80,40,24,30,3 w:@file fade1.2 mv1.3/90/20/.5 out1.8
+Quality list picks|Choosing 1080p or 4K|30,24,180,30,8 f:720p;30,62,180,30,8 f:1080p;30,100,180,30,8 f:4K;30,24,180,30,8 La mv.4/0/38/.25 mv.8/0/76/.25;30,100,180,30,8 a:4K fade1.2
+Speed limit drops|Leaving room for a call|30,80,180,20,10 g;30,80,180,20,10 a l sz.6/.35/1;93,64,6,52,3 r fade.6;150,20,50,40,12 f:@cam pop.3;70,130,100,22,11 o:5_MB/s pop1
+Split file rejoins|Parts becoming one|24,40,40,40,6 a mv.5/36/20;72,40,40,40,6 o mv.5/8/20;128,40,40,40,6 p mv.5/-8/20;176,40,40,40,6 k mv.5/-36/20;60,60,120,40,8 f:@film fade1;90,120,60,20,10 k:Whole up1.2
+Seed ratio climbs|Giving back what you took|40,130,160,5,2 f;60,70,40,60,5 d;140,130,40,1,0 a;140,70,40,60,5 a e gy.4/1;54,30,130,26,13 k:1.0_ratio pop1.4
+#Helm
+Explorer opens to This PC|Straight to your drives|14,20,60,130,10 d;84,20,142,130,10 W;94,34,122,30,8 f:@disk out.6;94,34,122,30,8 a:@disk fade.6;94,72,122,30,8 f:@disk rt.8;94,110,122,30,8 f:@disk rt.95
+Mouse speed evened|No more surprise acceleration|30,120,60,6,3 r rot0/-10/.01 gx.1 l;88,108,40,6,3 r rot0/-50/.01 gx.3 l;30,120,190,6,3 k rot0/-26/.01 gx.8 l;150,110,60,40,14 f:@mouse
+Junk pile bagged|Temporary files gathered up|40,120,20,20,4 d mv.4/70/-10 out.8;70,130,16,16,4 d mv.4/40/-20 out.8;170,124,20,20,4 d mv.4/-60/-14 out.8;84,60,72,80,20 f:@trash zoom.7;150,40,56,24,12 k:3_GB pop1.2
+Search box unwebbed|Results from your PC only|30,30,180,34,17 w;46,42,60,10,5 f gx.2;30,74,180,28,8 f up.5;30,108,180,28,8 a:@globe up.6 shr1
+Service wrench turns|Repairing something stuck|90,50,60,60,c f:@gear spin.4/1.6;40,120,160,10,5 g;40,120,160,10,5 k gx.4/1.4;150,30,56,24,12 r:Stuck out1.3;150,30,56,24,12 k:Fixed fade1.4
+Apps out of startup|Fewer things opening at boot|100,20,40,40,10 f:@bolt;30,80,40,40,10 f outd.5;75,80,40,40,10 a;125,80,40,40,10 f outd.7;170,80,40,40,10 f outd.9;75,130,40,6,3 k gx1
+Dark mode everywhere|One switch for every window|20,20,90,60,8 w col.5/f;130,20,90,60,8 w col.7/f;20,94,90,60,8 w col.9/f;130,94,90,60,8 w col1.1/f;100,66,40,40,c a:@moon pop.2
+#Hive
+File dropped in chat|Asking about a document|40,100,160,50,14 W;90,20,40,50,6 a:@file mv.3/-36/84/.5 sz.3/.7/.7/.5;110,116,70,10,5 f gx1;40,100,160,50,14 La fade.6
+Sites one by one|Asking each AI in turn|24,24,54,40,12 f hit.3;93,24,54,40,12 f hit.7;162,24,54,40,12 f hit1.1;24,76,54,80,8 a gy.4 t;93,76,54,80,8 o gy.8 t;162,76,54,80,8 k gy1.2 t
+Memory cells fill|Things it should remember|60,40,36,36,10 g *3/42/0;81,82,36,36,10 g *2/42/0;60,40,36,36,10 o pop.3;144,40,36,36,10 o pop.5;81,82,36,36,10 o pop.7;102,40,36,36,10 a:@star pop1
+Best answer kept|Choosing one to keep going with|20,30,60,80,10 f mv.7/0/14 col.7/d;90,30,60,80,10 a mv.7/0/-10;160,30,60,80,10 f mv.7/0/14 col.7/d;104,126,32,32,c k:@check pop1
+Long thinking hum|A slow model at work|90,46,60,60,18 o pulse0/1.6;104,60,32,32 n:@chat;40,124,160,8,4 g;40,124,50,8,4 a alt0/110/0/2.4
+Prompt library card|A saved question used again|20,20,200,30,8 W *3/0/36;20,56,200,30,8 a hit.4;34,66,110,10,5 w;30,136,180,30,15 w up.8;46,146,110,10,5 f gx1
+Night theme swarm|All panes changing together|20,20,62,130,10 w col.4/f;89,20,62,130,10 w col.6/f;158,20,62,130,10 w col.8/f;34,36,34,8,4 o *3/69/0;34,54,34,60,6 g *3/69/0
+#Isle
+Bubble splits in two|Two things going on|60,24,120,40,20 f mv.5/-22/0;150,24,40,40,c f mv.5/24/0;72,34,20,20,c a mv.5/-22/0;160,34,20,20,c o mv.5/24/0
+Lyric line up top|The words as they are sung|30,24,180,44,22 f;50,40,140,12,6 d;50,40,140,12,6 a gx.3/1.6;46,84,148,10,5 g fade.8
+Volume swells|Changing volume on the island|60,24,120,40,20 f sz.3/1.25/1;66,34,20,20 N:@vol mv.3/-14/0;96,40,90,8,4 d;96,40,90,8,4 a l gx.4 sz.9/.5/1
+Call answered|Picking up from the top|50,20,140,50,25 f dn.1;60,30,30,30,c d:@user;150,30,30,30,c k:@check hit.7;118,30,30,30,c r:@x out.9;64,90,110,24,12 k:0:01 up1
+File shelf holds|Parking files up top|30,20,180,64,24 f gx.1;46,34,34,38,6 a:@file drop.4;90,34,34,38,6 o:@film drop.6;134,34,34,38,6 k:@note drop.8;178,46,16,14 N:3 pop1.1
+Drops a hint, goes|A quick note then gone|70,20,100,34,17 f sz.3/1.7/1/.3 sz1.5/1/1/.3;96,32,50,10,5 w fade.5 out1.4
+Tip-off on the island|Your team about to play|40,20,160,56,28 f;52,32,32,32,c a:@ball;156,32,32,32,c o:@ball;94,38,52,20 N:7:30 out.9;94,38,52,20 r:LIVE pop1
+#Loupe
+Crop handles pull|Tightening the frame|30,20,180,120,4 d;30,20,180,120,4 a t l sz.4/.72/.8;30,20,180,120,0 Lw t l sz.4/.72/.8;152,108,16,16,c w mv0/36/24/.01 mv.4/0/0
+Straighten the horizon|A slight turn|40,30,160,100,6 a rot0/-7/.01 rot.5/0/.6;40,84,160,46,0 k rot0/-7/.01 rot.5/0/.6;30,20,180,120,4 Lf fade.3;60,150,120,6,3 g;112,146,14,14,c f mv.5/10/0
+Heart from the grid|Marking a favorite|20,20,60,60,6 f *3/70/0;20,88,60,60,6 f *3/70/0;90,20,60,60,6 a;104,34,32,32 w:@heart zoom.4 bump.8
+Raw next to JPEG|Two versions of one shot|24,30,90,90,6 d;126,30,90,90,6 a;24,30,90,90,6 a wipe.6/.8;24,128,90,18 n:RAW;126,128,90,18 n:JPG
+Glass blur behind bar|Tools over the photo|20,16,200,140,10 a;60,60,70,70,c o;20,120,200,36,10 W up.5;44,128,20,20 n:@crop fade.8;110,128,20,20 n:@redo fade.9;176,128,20,20 n:@trash fade1
+Turn it upright|Rotating a phone photo|50,40,140,90,6 a rot.4/90/.5 ;100,60,40,40,c w rot.4/90/.5;190,130,36,30,8 f:@redo hit.3
+Next photo waits|The one after already loaded|40,24,120,110,6 a;172,34,50,90,6 d fade.3;172,34,50,90,6 o wipe.6;92,146,16,6,3 f;112,146,6,6,c d
+#Lumora
+Drive health glow|How a drive is doing|50,40,140,80,12 f;66,56,48,48,8 d:@disk;130,62,44,10,5 g;130,62,40,10,5 k gx.3;130,84,44,24,12 k:98% pop.8
+Overlay floats in|Numbers above a game|0,0,240,176,14 f;14,14,90,64,10 d lf.3;24,26,30,10 N:CPU;24,46,30,10 N:GPU;60,28,34,8,4 k gx.6;60,48,28,8,4 o gx.7;150,90,50,50,c a alt0/-20/-10/1.4
+Breathing in time|Slow light in and out|40,40,160,90,20 f;60,60,30,50,8 a blink0/99;60,60,30,50,8 p pulse0/2.4 *4/31/0/.1
+Reactive key ripple|Light from each press|24,50,28,28,5 f *7/28/0;24,80,28,28,5 f *7/28/0;108,50,28,28,5 a hit.3;108,50,28,28,c La ring.3/1.2;108,50,28,28,c Lo ring.6/1.2
+Sound drives light|Lights that follow music|30,130,20,10,3 f *9/20/0;34,50,12,76,4 a eqz0/.6 e *3/20/0/.1;94,60,12,66,4 p eqz.2/.5 e *3/20/0/.1;154,46,12,80,4 o eqz.1/.7 e *3/20/0/.1
+Case preview turns|Seeing lights before applying|80,20,80,120,10 f;90,34,60,40,20 a:@fan spin0/2 col.8/p;90,84,60,40,20 a:@fan spin0/2 col.9/p;60,148,120,18,9 k:Apply pop1.3
+Hot means red|Colors tied to temperature|40,30,160,40,20 k col.6/o col1.3/r;60,96,120,10,5 g;60,90,22,22,c w mv.4/98/0/1.2;90,130,60,24,12 f:78° fade1.4
+#Mantel
+Rain on the widget|Weather that looks like it|50,30,140,110,18 f;80,44,60,30,15 W;86,80,4,14,2 a run0/0/40/.6;110,80,4,14,2 a run.2/0/40/.6;134,80,4,14,2 a run.4/0/40/.6;150,40,30,20 N:58°
+Pre-game matchup|Tonight's two teams|30,30,180,110,16 f;46,50,50,50,c a:@ball lf.2;144,50,50,50,c o:@ball rt.2;100,64,40,24 N:vs zoom.6;70,114,100,14,7 w gx.9
+Days browse sideways|Yesterday, today, tomorrow|30,40,56,70,10 f mv.5/-66/0;96,40,56,70,10 a mv.5/-66/0 col.5/d;162,40,56,70,10 f mv.5/-66/0 col.5/a;70,128,100,20,10 f:Sunday fade.9
+Lock the layout|No more accidental moves|24,24,90,60,10 f;124,24,92,60,10 f;24,94,192,60,10 f;90,64,60,60,c a:@lock drop.4;90,64,60,60,c a ring1
+Clock hands glide|Time on the wallpaper|60,16,140,140,c f mv0/-10/0/.01;118,34,5,54,3 w e rot0/360/6;117,54,6,34,3 a e rot0/70/3;112,80,16,16,c w
+To-do ticks away|Small jobs on the desktop|40,20,160,130,12 w;56,38,18,18,5 g *4/0/28;84,42,90,9,4 f *4/0/28;56,38,18,18,5 k:@check pop.4;84,46,90,3,1 k gx.5 l;56,66,18,18,5 k:@check pop.9;84,74,90,3,1 k gx1 l
+Color taken from wallpaper|Widgets that match|0,0,240,176,16 o;0,100,240,76,0 p;40,40,70,60,12 w col.6/o;130,40,70,60,12 w col.8/p;96,120,48,36,12 f:@drop hit.4
+#Marq
+Read text from a picture|Words lifted off a screenshot|30,24,130,70,8 a;44,40,90,8,4 w *3/0/14;44,40,90,8,4 f fade.5 mv.8/20/66 *3/0/14;60,96,130,60,8 w up.7
+Scrolling capture grows|A whole long page|70,20,100,50,6 a t sz.4/1/2.6/1.2;84,32,60,7,3 w fade.4 *7/0/16/.15;180,60,10,60,5 g;180,60,10,20,5 f mv.4/0/40/1.2
+Window glows to pick|Hovering chooses a window|20,24,110,80,8 f;90,60,120,90,8 d;20,24,110,80,8 La fade.3 out.9;90,60,120,90,8 La fade.9;100,60,22,22 n:@ptr mv.6/40/40
+Fixed size frame|The same shape every time|20,16,200,140,8 g;40,30,96,54,0 La mv.4/60/50/.6;64,46,48,22,11 f:16:9 mv.4/60/50/.6;100,80,96,54,0 a fade1.1
+HDR settles|Bright screens captured right|40,24,160,100,8 w;40,24,160,100,8 a fade.5;120,44,50,50,c o fade.6;80,136,80,22,11 k:True_color pop1.1
+Arrow bends to point|A curved arrow drawn on a snip|30,20,180,130,8 w;60,60,90,90,c La wipe.3/.7;56,104,100,50,0 w;144,90,20,5,2 a rot0/50/.01 pop1;150,60,40,24,6 o pop1.2
+Drag it straight out|From the thumbnail to an app|150,110,76,52,8 a mv.3/-110/-50/.6 out1;20,20,110,100,10 W;40,40,70,50,6 a pop1;164,124,20,20 n:@ptr mv.3/-110/-50/.6
+#Marquee
+3D shelf turns|Covers you drag around|80,30,80,110,8 a mv.5/-64/6 sz.5/.7/.8;156,42,56,86,8 f mv.5/-64/0 sz.5/1.4/1.25;28,42,56,86,8 d out.5;206,48,40,76,8 o mv.6/-28/0
+Mood tiles gather|Browse by how it feels|20,20,96,60,12 a:Cozy pop.1;124,20,96,60,12 p:Eerie pop.2;20,88,96,60,12 o:Bright pop.3;124,88,96,60,12 k:Calm pop.4;124,20,96,60,12 Lw fade.9
+Because you loved it|One favorite leading to others|20,50,50,76,6 a:@heart;74,84,30,5,2 f gx.4 l;110,50,34,76,6 f lf.6;150,50,34,76,6 f lf.7;190,50,34,76,6 f lf.8
+Something different peeks|A pick outside your usual|30,40,40,70,6 f *4/47/0;124,40,40,70,6 a mv.4/0/-18 rot.4/6;130,22,28,28 w:@star pop.8;60,136,120,20,10 a:Try_this up1
+Hidden gem dug up|Well loved, rarely seen|40,110,160,40,10 f;90,90,60,60,10 k mv.3/0/-50/.8;108,58,24,24 w:@star pop1.1;60,120,20,14,5 d outd.4;160,120,20,14,5 d outd.5
+Director's thread|Everything by one person|96,16,48,48,c f:@user;30,96,40,60,6 a up.5;78,96,40,60,6 a up.6;126,96,40,60,6 a up.7;174,96,40,60,6 a up.8;50,80,140,4,2 f gx.3;118,64,4,18,2 f gy.2 t
+Album finds its film|Music and movies side by side|30,40,80,80,c f;60,70,20,20,c a;30,40,80,80,c La spin0/3;130,36,70,90,8 a:@film rt.4;104,76,34,12,6 k gx.8
+#Outpost
+Mod plugs in|Adding a mod to the server|40,50,90,70,8 f;130,66,60,38,6 a mv0/60/0/.01 mv.4/0/0;126,76,10,18,2 w fade.8;52,64,10,10,c r col.9/k;70,130,100,22,11 k:Loaded pop1.1
+Sunrise on the server|Day and night in the world|0,0,240,120,0 f col.4/o;100,110,40,40,6 w mv.3/0/-80/1;0,120,240,56,0 k;30,100,20,20,2 k *2/150/0
+Seed becomes a world|Starting something new|104,30,32,40,16 o outd.5;40,120,40,30,3 k gy.8 e;80,100,40,50,3 k gy.9 e;120,110,40,40,3 k gy1 e;160,90,40,60,3 k gy1.1 e;90,84,20,16,2 a pop1.4
+Player kicked politely|Removing someone|24,40,190,36,8 W;34,48,20,20,5 a:@user;24,84,190,36,8 W outx.7;34,92,20,20,5 r:@user outx.7;150,92,50,20,10 r:Kick hit.4 out.7;24,128,190,30,8 W mv.9/0/-42
+Slots fill to full|A busy night|30,40,22,30,4 g *7/26/0;30,80,22,30,4 g *7/26/0;30,40,22,30,4 a pop.2 *7/26/0/.08;30,80,22,30,4 a pop.8 *6/26/0/.08;70,126,100,24,12 o:13_of_14 pop1.4
+Scheduled backup clock|Copies made while you play|90,20,60,60,c f:@clock;40,110,34,34,4 k pop.4;82,110,34,34,4 k pop.7;124,110,34,34,4 k pop1;166,110,34,34,4 a:@disk pop1.3
+Memory slider raised|Giving the server more room|30,60,180,12,6 g;30,60,180,12,6 a l sz.4/.7/1;80,50,32,32,c w mv.4/60/0 mv0/0/0/.01;60,20,50,22,11 f:2_GB out.6;130,20,50,22,11 f:6_GB pop.8;30,110,34,40,4 f *5/37/0
+#Pitstop
+Four wheel change|Every step at once|70,40,100,90,14 f;56,46,22,30,6 a outx.3;162,46,22,30,6 a outx.3;56,96,22,30,6 a outx.4;162,96,22,30,6 a outx.4;56,46,22,30,6 k lf.7;162,46,22,30,6 k rt.7;56,96,22,30,6 k lf.8;162,96,22,30,6 k rt.8
+Fuel line fills|Downloading a driver|30,100,60,50,8 f;86,70,80,8,4 d;160,40,50,110,10 g;160,40,50,110,10 a e gy.3/1.4;92,70,12,8,4 o run0/60/0/.5
+Green light go|Safe to restart|90,14,60,146,20 f;102,24,36,36,c r out.5;102,68,36,36,c o fade.4 out.9;102,112,36,36,c k fade.9;102,112,36,36,c k ring1
+Telemetry unplugged|Extra tracking left out|30,60,70,40,10 f:@chip;140,60,70,40,10 d:@cloud;100,76,40,8,4 a out.7;100,76,14,8,4 a fade.7;126,76,14,8,4 a fade.7;106,40,28,28,c r:@x pop.8
+Lap times by driver|Which version ran best|24,34,30,14 n:561;24,74,30,14 n:566;24,114,30,14 n:572;64,32,120,18,6 f gx.2 l;64,72,150,18,6 a gx.4 l;64,112,100,18,6 f gx.6 l;190,40,28,28 o:@crown pop1
+Clean install sweeps|Nothing old left behind|30,30,180,100,12 f;44,46,40,12,4 r shr.4;100,64,60,12,4 r shr.6;60,90,50,12,4 r shr.8;24,24,12,112,6 w mv.3/180/0/.9;80,140,80,22,11 k:Fresh pop1.3
+Crew chief card|What to do and why|30,20,180,40,12 a:Update dn.1;40,74,18,18,c k:@check pop.5;66,78,120,9,4 f gx.6 l;40,100,18,18,c k:@check pop.7;66,104,100,9,4 f gx.8 l;40,126,18,18,c o:! pop.9;66,130,80,9,4 f gx1 l
+#Prism
+Quiet tiles pause|Muted streams resting|20,20,96,60,8 p;124,20,96,60,8 p out.6;124,20,96,60,8 d:@pause fade.6;20,88,96,60,8 p;124,88,96,60,8 p out.9;124,88,96,60,8 d:@pause fade.9
+Sound follows focus|Only the one you watch|20,30,96,80,8 f;124,30,96,80,8 f;20,30,96,80,8 Lp mv.6/104/0/.3;34,122,10,30,3 p eqz0/.5 *5/14/0/.08 out.7;138,122,10,30,3 p fade.8 eqz.8/.5 *5/14/0/.08
+Chat slows down|Keeping up with a busy chat|50,20,140,120,10 f;62,130,90,8,4 a run0/0/-100/.5 out.8;62,30,110,8,4 w fade.9 *5/0/20/.2;150,146,60,20,10 o:Slow pop1
+Raid arrives|A crowd from another channel|100,60,40,40,10 p:@play;10,20,20,20,c a mv.3/80/50/.6 out.9;210,30,20,20,c a mv.4/-80/40/.6 out1;20,140,20,20,c a mv.5/76/-60/.6 out1.1;200,140,20,20,c a mv.6/-70/-60/.6 out1.2;60,120,120,24,12 p:+840 pop1.2
+Low delay catches live|Closing the gap|30,80,180,10,5 g;180,70,30,30,c r blink0/1;60,74,20,20,c p mv.4/112/0/1;30,80,40,10,5 p l sz.4/3.8/1/1;80,120,80,22,11 r:LIVE pop1.4
+Tile popped out|One stream in its own window|20,30,120,90,10 f;30,40,46,34,5 p out.5;82,40,46,34,5 d;30,80,46,34,5 d;30,40,46,34,5 p mv.4/130/24/.5 sz.4/1.6/1.6/.5;82,80,46,34,5 d
+Theater dims the room|Just the stream|0,0,240,176,16 w;0,0,240,176,16 f fade.4;30,40,120,76,8 p sz.5/1.45/1.45 mv.5/30/8;164,40,56,76,8 d out.4
+#Propdesk
+Last ten games squares|Hits and misses at a glance|20,60,18,40,4 k gy.1 e *3/21/0/.08;83,60,18,40,4 r gy.4 e;104,60,18,40,4 k gy.5 e *4/21/0/.08;188,60,18,40,4 r gy.9 e;70,120,100,26,13 k:7_of_10 pop1.2
+Injury news ripples|One player out, others up|90,20,60,40,10 r:Out shk.3;24,96,56,40,8 f;92,96,56,40,8 f;160,96,56,40,8 f;24,96,56,40,8 k:@up fade.8;92,96,56,40,8 k:@up fade1;160,96,56,40,8 k:@up fade1.2
+Alt line slider|Safer or bolder|30,80,180,10,5 g;108,70,30,30,c a mv.5/50/0;60,20,120,34,17 f:-115 out.6;60,20,120,34,17 k:+140 flip.7;30,110,40,14 n:Safe;170,110,40,14 n:Bold
+Game total thermometer|High or low scoring|100,20,40,110,20 g;100,20,40,110,20 a e gy.3/1;90,116,60,40,20 a;150,40,60,24,12 f:234.5 pop1.1
+Filters stack down|Narrowing five hundred props|40,20,160,18,9 f:512 ;60,50,120,18,9 f:180 dn.3;80,80,80,18,9 f:46 dn.6;96,112,48,30,15 a:9 pop.9
+Column folds thin|Hiding what you don't need|20,30,60,110,6 f;86,30,60,110,6 a l sz.4/.15/1;152,30,68,110,6 f mv.4/-52/0;168,30,52,110,6 d fade.7
+Tip time groups|Props by when games start|20,20,60,24,12 f:7:00 lf.1;20,52,200,14,6 a gx.3 l;20,72,160,14,6 a gx.4 l;20,100,60,24,12 f:9:30 lf.6;20,132,180,14,6 o gx.8 l;20,152,120,10,5 o gx.9 l
+#Redline
+Voltage undercut|Same speed, less power|30,60,180,6,3 g;40,120,60,6,3 a rot0/-30/.01 gx.2 l;92,88,100,6,3 a gx.5 l;92,88,100,6,3 k mv.8/0/24;80,140,80,22,11 k:-45_W pop1.2
+Hot junction gap|Edge and hot spot apart|40,40,30,100,15 g;90,40,30,100,15 g;40,40,30,100,15 o e sz0/1/.6/.01;90,40,30,100,15 r e sz0/1/.8/.01;130,60,10,20,2 f fade.5;150,54,60,30,15 f:12° pop.8
+Profile per game glides|The right tune for each|20,20,60,40,8 a:@pad hit.3;20,68,60,40,8 f:@pad;20,116,60,40,8 f:@pad;100,20,120,136,12 f;114,120,12,24,2 a e gy.5 *7/14/0/.05
+Memory straps tighten|Chasing faster memory|30,50,180,60,8 f;44,60,20,40,3 a *5/33/0;30,76,180,8,0 w gx.4;90,120,60,24,12 a:+800 pop.8 bump1.1
+Alarm at the limit|Too hot, step back|80,20,80,80,c r:@flame shk.4 pulse.9/.6;30,120,180,14,7 r l sz.9/.7/1;60,146,120,18,9 k:Backing_off up1.1
+Driver reset recovers|The screen comes back|40,20,160,100,10 f;50,30,140,80,4 a out.4;50,30,140,80,4 a fade1.1;104,56,32,32 N:@redo spin.4/.6 out1.1;90,126,60,8,4 f;60,146,120,18,9 k:Recovered up1.4
+Efficiency sweet spot|Where the curve bends|30,140,180,4,2 f;40,130,50,5,2 d rot0/-50/.01 gx.1 l;72,92,50,5,2 d rot0/-25/.01 gx.3 l;117,71,80,5,2 d rot0/-6/.01 gx.5 l;108,60,24,24,c k ring.9;108,60,24,24,c k pop.8
+#Relic
+Box art found|The cover for an unnamed game|80,24,80,110,4 d;96,60,48,30 n:@find alt.1/10/0/.5 out.8;80,24,80,110,4 a flip.8;94,44,52,40,4 o fade1.1;60,146,120,18,9 k:Matched up1.3
+Disc spins up|An old drive waking|60,20,120,120,c f;70,30,100,100,c La spin.2/1;104,64,32,32,c w;150,40,14,14,c a run.4/0/0/1 blink.4/.4;60,150,120,8,4 k gx.6
+Backdrop breathes|The picked game behind the shelf|0,0,240,176,14 a col.8/p;0,0,240,176,14 d;30,60,46,70,4 f;84,50,56,86,4 w col.8/w;150,60,46,70,4 f;84,50,56,86,4 La fade.3
+Second controller joins|Two players ready|30,50,80,50,20 f:@pad;130,50,80,50,20 d:@pad out.6;130,50,80,50,20 a:@pad pop.6;50,120,40,24,12 f:P1;150,120,40,24,12 a:P2 pop.9
+Rewind frames|Undoing a bad jump|24,50,54,60,3 f mv.4/62/0;92,50,54,60,3 a mv.4/62/0;160,50,54,60,3 f out.4;100,128,40,30,8 w:@left hit.2 hit.5
+Emulator fetched|The right one installed for you|30,50,60,60,6 f:@pad;150,50,60,60,6 g;150,50,60,60,6 a:@chip drop.6;96,76,48,6,0 f gx.3 l;60,130,120,20,0 k:Ready pop1.2
+Attract mode wanders|What plays when nobody does|20,20,200,130,4 f;40,110,16,16,0 a run0/150/0/2.4;60,60,30,6,0 d *3/50/0;60,130,120,14 N:PRESS_START blink0/1
+#Restock
+Release notes in brief|What each update changes|24,20,192,40,10 f;34,30,20,20,5 a;64,34,90,10,5 w;24,64,192,80,10 W dn.5;38,78,12,12,c k pop.7 *3/0/22/.1;58,80,130,8,4 f gx.8 l *3/0/22/.1
+Skipped version greys|Passing on one update|24,30,192,34,8 W;24,72,192,34,8 W col.6/d;24,114,192,34,8 W;36,40,14,14,4 a;36,82,14,14,4 a col.6/d;36,124,14,14,4 a;150,78,54,22,11 o:Skip pop.4
+Night shift updates|Installing while you're away|0,0,240,176,16 f;190,18,30,30,c w;30,60,40,60,4 a up.4;80,60,40,60,4 a up.7;130,60,40,60,4 a up1;30,126,180,6,3 d;60,146,120,18,9 k:All_done pop1.4
+Checking every shelf|Looking for new versions|20,40,200,6,2 f;20,96,200,6,2 f;28,14,30,26,3 d *5/38/0;28,70,30,26,3 d *5/38/0;24,10,38,34,4 La run0/152/0/1.2;24,66,38,34,4 La run.6/152/0/1.2
+One failed, try again|A stubborn installer|40,40,160,40,10 r shk.3 out1;40,40,160,40,10 k fade1;60,54,100,10,5 w;90,100,60,30,15 f:@redo spin.7/.5;60,146,120,14,7 k gx1.2
+Old version crossed out|From one number to the next|24,60,80,40,20 f:1.4;24,78,80,5,2 r gx.4 l;136,60,80,40,20 k:1.5 pop.8;110,70,20,20 n:@right fade.6
+Grouped by maker|Apps from the same place together|24,40,30,30,6 a mv.4/0/0;64,90,30,30,6 a mv.4/0/-50;104,40,30,30,6 o mv.4/40/50;144,90,30,30,6 o mv.4/40/0;184,40,30,30,6 a mv.4/-80/0;20,34,120,42,8 La fade1;140,84,82,42,8 Lo fade1
+#Reticle
+GPU busy split|Who is holding the frame up|30,40,180,24,6 f;30,40,120,24,6 a gx.3 l;30,74,180,24,6 f;30,74,160,24,6 o gx.5 l;30,20,60,12 n:GPU;30,108,60,12 n:CPU;140,126,70,24,12 o:CPU_late pop1
+Click to photon|How long a press takes|24,60,44,60,18 f hit.3;172,54,50,60,8 f;172,54,50,60,8 w fade1 out1.4;74,84,90,5,2 a gx.35/.6 l;90,130,60,24,12 k:21_ms pop1.2
+Layout drags free|Putting numbers where you like|0,0,240,176,14 f;14,14,70,40,8 a mv.4/140/100/.8;24,28,40,10,5 w mv.4/140/100/.8;150,110,78,48,10 Ld fade.3
+Low one percent dips|The slowest moments|20,60,200,4,2 k;20,60,24,4,2 a *8/25/0;95,60,4,50,2 r gy.6 t;170,60,4,40,2 r gy.8 t;70,126,100,24,12 r:1%_low:_71 pop1.1
+Outline keeps it visible|A crosshair on any wall|0,0,120,176,0 w;120,0,120,176,0 f;40,60,8,60,2 a;14,86,60,8,2 a;190,60,8,60,2 a;164,86,60,8,2 a;36,56,16,68,4 Lf fade.6;186,56,16,68,4 Lw fade.6
+Benchmark run bar|Recording a pass|40,30,160,60,12 f;54,44,12,12,c r blink0/.8;76,44,80,12 N:0:47;54,68,132,8,4 d;54,68,132,8,4 a gx.2/2;80,110,80,30,15 k:Saved pop2.2
+Overlay fades when idle|Gone while you're in menus|0,0,240,176,14 f;14,14,90,50,8 a out.7;60,50,120,20,10 w fade.6 *3/0/28/.08
+#Rigcard
+Serial blurred|Private parts kept private|40,24,160,120,14 f;56,42,80,10,5 w;56,64,110,10,5 w;56,86,100,14,4 a col.6/d;56,86,100,14,4 g fade.6;150,110,36,36,c k:@lock pop.9
+Pick a card size|Post, story or banner|80,40,80,80,10 a sz.4/.65/1.4/.35 sz1/2.2/.8/.35;40,150,40,12 n:Post;100,150,40,12 n:Story;160,150,44,12 n:Banner
+Part photos fan|Pictures of each part|80,40,80,90,8 f rot.3/-16 mv.3/-40/6;80,40,80,90,8 o rot.3/16 mv.3/40/6;80,40,80,90,8 a:@cam zoom.6
+Score stamps on|A benchmark on your card|50,20,140,130,14 f;66,36,80,10,5 w;66,56,60,10,5 d;110,70,70,70,c a:14.2K zoom.5 bump1
+Theme swipes over card|Trying card styles|60,20,120,130,14 f;60,20,120,130,14 a wipe.5;60,20,120,130,14 o wipe1;60,20,120,130,14 p wipe1.5;78,40,60,10,5 w *3/0/20
+Link opens on a phone|Your card anywhere|24,40,90,80,10 f;34,50,70,10,4 a;160,24,60,120,14 f;168,38,44,60,6 a gy.9 t;116,76,38,6,3 k gx.4 l;176,108,28,8,4 w fade1.2
+Upgrade spotted|Something changed since last time|30,30,180,30,8 W;30,68,180,30,8 W;30,106,180,30,8 W;42,78,60,10,5 f out.6;42,78,90,10,5 k wipe.7;160,72,42,22,11 k:New pop1.1
+#Ripple
+Season confetti|Finishing a whole season|30,30,180,16,8 k gx.1 l *4/0/24/.12;40,10,10,10,2 a drop.8;90,4,10,10,2 o drop.9;150,8,10,10,2 p drop1;200,4,10,10,2 k drop1.1;70,136,100,26,13 a:Finished pop1.2
+Channel zap static|Changing live channels|40,20,160,100,12 a out.4;40,20,160,100,12 d blink.4/.12 out.8;40,20,160,100,12 o fade.8;90,130,60,28,14 f:12 pop.5
+Trailer behind title|A page coming to life|0,0,240,176,14 f;0,0,240,110,0 a fade.6;20,96,120,18,9 w up.3;20,122,60,26,13 w:Play up.5;90,122,40,26,13 d up.6
+Next episode slides in|Seven seconds to change your mind|20,20,200,130,12 f;130,96,84,48,8 a rt.4;138,132,68,5,2 d;138,132,68,5,2 w gx.7/1.6 l;160,104,24,20 N:@play
+Poster into library|Adding a title|90,20,60,86,8 a mv.4/-70/60/.6 sz.4/.3/.3 out1;20,124,200,36,12 f;30,132,20,20,5 d bump1;60,138,80,8,4 w;180,132,24,20,10 k:+1 pop1.1
+Anime opening skip|Jumping past the song|20,40,200,90,10 f;20,140,200,8,4 g;20,140,40,8,4 a;60,140,44,8,0 o shr.8;100,132,6,24,3 w mv0/-40/0/.01 mv.7/4/0/.3;140,90,70,28,14 w:Skip hit.6 out1
+Watch history rewinds|Finding where you stopped|40,30,60,44,6 d lf.1;110,30,60,44,6 d lf.2;40,84,60,44,6 a lf.3;110,84,60,44,6 d lf.4;40,120,60,6,3 w;40,120,36,6,3 r gx.7 l;40,84,60,44,6 Lw fade1
+#Savor
+Buffer ring turns live|Enough saved to clip|76,24,88,88,c f;76,24,88,88,c Lr wipe.2/1.4;104,52,32,32,c r pop1.6 pulse2;70,126,100,24,12 f:Filling out1.6;70,126,100,24,12 k:Ready fade1.6
+Fits under the limit|Small enough to send|30,70,180,22,11 g;30,70,150,22,11 a gx.3/1 l;186,58,4,46,2 r;90,110,90,26,13 k:Fits pop1.3;164,36,50,14 n:10_MB
+Stutter spikes shown|Where a clip got choppy|20,120,200,4,2 f;24,104,14,16,2 k *11/18/0;96,60,14,60,2 r gy.5 e;168,76,14,44,2 r gy.7 e;60,20,120,26,13 o:2_stutters pop1 shk1.3
+Markers drop on timeline|Moments you flagged|20,100,200,30,6 f;60,64,16,34,8 a drop.3;118,64,16,34,8 a drop.5;176,64,16,34,8 a drop.7;20,96,4,40,2 w mv.8/98/0
+Flash on screenshot|A quick still while playing|20,20,200,130,10 f;80,60,60,50,c a;20,20,200,130,10 w fade.4 out.55;150,100,70,46,6 a zoom.6;150,100,70,46,6 Lw zoom.6
+Clip flies to Captures|Saved, and here is where|40,60,120,80,8 a mv.4/70/-46/.6 sz.4/.2/.2/.6 out1;150,20,70,30,10 f:@film bump1;206,12,24,24,c k:+1 pop1.1
+Two mics, two tracks|Voice kept apart|24,40,40,40,12 f:@mic;24,96,40,40,12 a:@pad;76,40,140,40,8 g;76,96,140,40,8 g;84,48,6,24,3 f eqz0/.5 *13/10/0/.05;84,104,6,24,3 a eqz.2/.7 *13/10/0/.05
+#Sift
+Compress a big folder|Smaller without deleting|60,30,120,100,12 o:@folder sz.4/.6/.6;40,80,16,20 n:@right alt0/8/0/.6 out1;184,80,16,20 n:@left alt0/-8/0/.6 out1;80,140,80,22,11 k:-38% pop1.1
+Low space bar reddens|A drive nearly full|30,60,180,30,10 g;30,60,180,30,10 k l sz0/.6/1/.01 sz.3/.94/1/1 col.9/r;80,110,80,26,13 r:6_GB pop1.3 shk1.7
+Game drive shuffle|Moving a game to a bigger drive|24,60,60,60,10 f:C;156,60,60,60,10 f:D;40,26,28,28,6 a:@pad mv.4/132/0/.7;96,86,48,6,3 g;96,86,48,6,3 a gx.5 l;160,132,52,20,10 k:Moved pop1.2
+Screenshot pile fans|Hundreds of old captures|80,40,70,50,5 d rot.2/-20 mv.2/-50/0;80,40,70,50,5 f rot.2/-7 mv.2/-18/-6;80,40,70,50,5 d rot.2/7 mv.2/18/-6;80,40,70,50,5 f rot.2/20 mv.2/50/0;70,120,100,28,14 a:412_files pop.9
+Leftovers of removed apps|Folders with no owner|30,40,50,40,8 f:@folder *3/62/0;92,40,50,40,8 o:@folder pop.4 bob.9;106,92,22,22 n:? pop.7;30,130,180,20,10 o:App_is_gone up1
+Path breadcrumbs dig|Going deeper into a folder|20,30,50,24,12 f:C lf.1;76,30,60,24,12 f:Users lf.4;142,30,76,24,12 a:Videos lf.7;40,76,160,14,5 f gx.9 l;40,96,120,14,5 f gx1 l;40,116,70,14,5 f gx1.1 l;40,136,30,14,5 f gx1.2 l
+Sunburst rings out|Sizes as rings|84,54,72,72,c a pop.1;68,38,104,104,c La wipe.4;54,24,132,132,c Lo wipe.7;104,74,32,32,c w fade.9;40,16,160,150,c Lk wipe1
+#Sixframe
+Blur lifts each guess|The frame getting clearer|30,20,180,110,8 d;60,40,40,60,4 f fade.4;110,60,60,40,4 f fade.4;60,40,40,60,20 a fade.9;120,40,50,50,c o fade1.3;40,146,24,8,4 r *2/30/0;100,146,24,8,4 a pulse.4
+Autocomplete titles|Finding the right name|30,20,180,34,17 w;46,32,40,10,5 f gx.1 l;30,60,180,24,6 f dn.4;30,88,180,24,6 a dn.5;30,116,180,24,6 f dn.6;44,68,90,8,4 w fade.6 *3/0/28
+Share squares copy|Results without spoilers|40,50,24,34,4 r *3/28/0;124,50,24,34,4 k pop.4;152,50,24,34,4 d *2/28/0;70,110,100,30,15 a:Copied pop1;30,40,184,54,10 Lf fade.7
+Wrong era hint|Too new, go older|40,60,160,6,3 f;150,40,30,46,6 r:'09 mv.5/0/0 shk.3;60,40,30,46,6 k:'87 pop1;100,74,40,26 n:@left alt.5/-10/0/.6
+Projector beam widens|Lights down, film on|14,70,44,40,8 f:@film;58,60,140,60,0 W l gx.3;180,30,46,116,4 a fade.7;190,60,26,40,4 o fade1
+Calendar tile unlocks|Tomorrow's puzzle|40,30,50,50,8 k:@check;95,30,50,50,8 k:@check;150,30,50,50,8 d:@lock out.7;150,30,50,50,8 a:@star flip.7;60,110,120,30,15 f:New_day up1
+Hint price tag|A clue costs one guess|50,30,70,70,14 o:@find hit.3;150,40,20,20,c a *3/24/0;198,40,20,20,c b fade.5;198,40,20,20,c d fade.5;60,120,130,26,8 w wipe.7;74,128,90,10,5 f gx.9 l
+#Strata
+Icon row on top|Cut, copy, rename, delete|60,16,140,140,12 w zoom.1;72,28,24,24,6 f:@crop pop.4;102,28,24,24,6 f:@copy pop.5;132,28,24,24,6 f:@pen pop.6;162,28,24,24,6 r:@trash pop.7;74,64,100,9,4 d gx.8 l *5/0/18/.05
+Tags color a folder|Marking what matters|40,40,70,60,10 f:@folder;130,40,70,60,10 f:@folder;96,90,20,20,c a pop.4;40,40,70,60,10 La fade.6;186,90,20,20,c k pop.8;130,40,70,60,10 Lk fade1
+What changed this week|Folders that grew|24,30,192,22,6 W *4/0/30;34,36,80,10,5 f *4/0/30;150,33,56,16,8 r:+4_GB pop.4;150,63,56,16,8 k:-1_GB pop.6;150,93,56,16,8 d:0 pop.8;150,123,56,16,8 r:+600 pop1
+Duplicates pair up|The same file twice|30,30,60,70,8 f:@file;150,30,60,70,8 f:@file;90,62,60,6,3 a gx.4;104,50,32,30,15 a:= pop.7;150,30,60,70,8 d:@file fade1.1;80,126,80,22,11 k:Keep_one up1.2
+Split panes drag|Making one side wider|14,20,100,130,8 f l sz.4/1.4/1;126,20,100,130,8 d l sz.4/.6/1 mv.4/40/0;117,20,6,130,3 a mv.4/40/0;110,74,20,20,c w mv.4/40/0
+Rename many at once|Numbers added in order|24,24,192,26,6 W *4/0/32;36,33,60,8,4 f *4/0/32;104,29,30,16,8 a:01~02~03~04 pop.4 *4/0/32/.15
+Path becomes text|Click the bar and edit|20,40,200,36,10 w;30,48,40,20,6 g out.5;76,48,50,20,6 g out.55;132,48,44,20,6 g out.6;32,54,130,9,4 f wipe.7;166,48,3,20,1 a blink.9/.8
+#Switch
+Frosted glass slides over|A blurred backdrop|20,20,90,70,8 a;130,70,90,70,8 o;30,40,180,90,16 W zoom.4;46,60,40,50,6 f pop.6;100,60,40,50,6 a pop.7;154,60,40,50,6 f pop.8
+Four into a grid|Tiling marked windows|90,60,60,40,6 f mv.4/-52/-36 sz.4/1.6/1.7;90,60,60,40,6 a mv.4/52/-36 sz.4/1.6/1.7;90,60,60,40,6 o mv.4/-52/36 sz.4/1.6/1.7;90,60,60,40,6 k mv.4/52/36 sz.4/1.6/1.7
+Slot numbers mark|Choosing which goes where|24,50,56,70,8 f;92,50,56,70,8 f;160,50,56,70,8 f;66,40,26,26,c a:1 pop.3;202,40,26,26,c a:2 pop.6;134,40,26,26,c a:3 pop.9
+Ultrawide three across|Columns on a big screen|10,40,220,90,8 Lf;18,48,64,74,4 f gy.3 t;88,48,64,74,4 a gy.45 t;158,48,64,74,4 f gy.6 t;90,136,60,8,4 f
+Title updates live|A tab changing while you look|40,24,160,110,10 f;54,38,18,18,5 a;80,43,90,9,4 w out.6;80,43,60,9,4 o wipe.7;54,68,132,54,6 d
+Window closes itself|The row closing the gap|20,50,44,60,7 f;70,50,44,60,7 f shr.5;120,50,44,60,7 a mv.7/-50/0;170,50,44,60,7 f mv.7/-50/0
+Let go to land|Releasing Alt brings it up|20,120,50,36,8 w:Alt mv.3/0/6/.1 mv1/0/0/.1;40,30,70,60,8 f fade.4 out1.1;120,30,70,60,8 a fade.4;120,30,70,60,8 a mv1.1/-30/10 sz1.1/2/1.5
+#Terrarium
+Butterfly stops by|A reward for a calm day|110,90,8,70,4 k;84,70,60,40,20 k;40,20,16,22,8 a mv.3/70/36/1.2;58,20,16,22,8 a mv.3/70/36/1.2;55,22,4,20,2 f mv.3/70/36/1.2;70,156,100,8,4 f
+Roots spread down|Growing where you can't see|0,90,240,86,0 o;116,30,8,62,4 k;90,20,60,34,17 k;118,92,5,50,2 w gy.3 t;100,104,30,4,2 w rot0/-40/.01 gx.6;122,112,34,4,2 w rot0/35/.01 gx.8;96,130,30,4,2 w rot0/-30/.01 gx1
+Season turns|Leaves changing color|110,80,10,80,4 f;80,30,40,40,c k col.5/o col1.3/r;108,20,44,44,c k col.6/o col1.4/r;126,48,40,40,c k col.7/o col1.5/r;96,60,10,10,c r outd1.7
+Pot upgraded|A nicer home for a plant|92,96,56,46,8 d out.6;84,92,72,54,16 a drop.6;116,40,8,56,4 k;96,30,48,30,15 k;160,60,50,24,12 o:New pop1.4
+Sun moves across|A day on your desk|20,60,34,34,c o mv.2/80/-44/.8 mv1/166/0/.8;60,110,8,40,4 k rot.2/-12/.8 rot1/12/.8 e;120,100,8,50,4 k rot.2/-12/.8 rot1/12/.8 e;180,116,8,34,4 k rot.2/-12/.8 rot1/12/.8 e;20,150,200,10,5 f
+Watering streak drips|Days in a row|30,40,26,30,12 a:@drop drop.2 *6/31/0/.12;30,86,180,8,4 g;30,86,180,8,4 a gx.4/1 l;80,116,80,26,13 k:6_days pop1.4
+Glass lid opens|Letting in some air|60,50,120,100,20 Lf;60,36,120,14,7 f rot.4/-24 l;80,120,80,24,8 o;110,80,8,42,4 k;128,40,8,8,c W run.8/10/-40/1.4;104,44,6,6,c W run1.1/-8/-40/1.4
+#Tether
+Earbud pair splits|Left and right charge apart|50,30,50,80,24 f;140,30,50,80,24 f;50,120,50,12,6 g;140,120,50,12,6 g;50,120,50,12,6 k gx.3 l;140,120,30,12,6 o gx.5 l;64,56,22,22 N:L;154,56,22,22 N:R
+Range fades out|Walking away from your PC|24,60,50,50,12 f:@mon;90,60,40,40,12 a:@ear mv.4/80/0/1.2;80,84,10,6,3 k *3/14/0 out1;150,110,60,24,12 r:Far pop1.4
+Pair button held|Three seconds to pair|80,30,80,80,24 f:@ear;84,34,72,72,20 La wipe.3/1.2;100,122,40,24,12 a:3s out1.4;80,122,80,24,12 k:Pairing pop1.5
+Gamepad wakes PC link|Press the middle button|60,40,120,80,36 f:@pad;110,34,20,20,c a hit.4;110,34,20,20,c a ring.5;50,136,10,10,c d *4/40/0;50,136,10,10,c k pop.8 *1/0/0
+Tray list compact|Every device in one small panel|110,20,116,110,12 f up.2;120,32,20,20,6 a:@ear pop.5;120,60,20,20,6 a:@mouse pop.6;120,88,20,20,6 a:@pad pop.7;148,38,60,8,4 k gx.7 l;148,66,40,8,4 o gx.8 l;148,94,52,8,4 k gx.9 l;0,144,240,32,0 f
+Volume synced both ways|One level, PC and headset|40,20,60,110,14 f:@mon;140,20,60,110,14 f:@ear;60,140,120,10,5 g;60,140,120,10,5 a l sz.4/.4/1/.5 sz1.1/.8/1/.5;104,66,32,22 n:@swap alt0/0/-4/.6
+Speaker joins the room|Sending sound across the room|24,60,46,46,12 f:@mon;170,40,50,90,12 f;180,54,30,30,c a pulse.7/.7;184,96,22,22,c a pulse.7/.7;76,80,10,10,c a run0/80/0/.9;76,80,10,10,c a run.4/80/0/.9
+#Tide
+Moon pulls usage|Heavy hours through a night|0,0,240,176,16 f;100,14,34,34,c w;14,120,30,40,8 a alt0/0/-10/1.6;50,104,30,56,8 a alt.2/0/-14/1.6;86,84,34,76,8 a alt.4/0/-18/1.6;126,96,30,64,8 a alt.6/0/-14/1.6;162,116,30,44,8 a alt.8/0/-10/1.6;198,130,28,30,8 a alt1/0/-6/1.6
+Data cap sandbar|How much is left this month|30,50,180,70,10 g;30,50,180,70,10 a e sz0/1/0/.01 sz.3/1/.7/1.2;30,60,180,4,2 r;60,132,120,24,12 f:9_days_left up1.3
+App caught phoning home|A quiet app sending data|30,50,60,60,14 f:@file;150,50,60,60,14 d:@globe;94,76,10,10,c r run0/50/0/.7;94,76,10,10,c r run.35/50/0/.7;40,126,160,24,12 r:Every_10_sec pop1
+First connection asks|Allow this one or not|40,20,160,60,14 f:@globe dn.1;40,96,76,34,17 k:Allow pop.5 hit1.1;124,96,76,34,17 r:Block pop.6
+Rate gauge ripples|Speed right now|60,20,120,120,c f;66,26,108,108,c La ring0/2;84,56,72,30 N:84 ;84,92,72,14 N:Mbps;60,150,120,8,4 a alt0/6/0/.8
+Buoy marks a spike|Finding a busy minute|20,110,200,40,10 a;20,110,60,40,10 a;120,60,40,60,10 a gy.4 e;132,30,16,30,6 r drop.8 bob1.6;90,14,100,16 n:2:14_PM fade1.3
+Drained by one app|Who used the most today|40,30,60,110,14 g;40,30,60,110,14 a e sz.3/1/.3/1;120,40,90,24,12 f:Updater rt.6;120,72,90,24,12 o:2.1_GB rt.8;70,130,80,8,4 a gx.5 l
+#Tonely
+Flyout rises from tray|Quick tone changes|0,144,240,32,0 f;170,150,20,20,6 a hit.2;100,30,126,106,14 f up.4;114,46,12,70,5 d *6/17/0;110,90,20,10,3 a mv.7/0/-20;127,80,20,10,3 a mv.75/0/-6;144,84,20,10,3 a mv.8/0/-24;161,80,20,10,3 a mv.85/0/10;178,90,20,10,3 a mv.9/0/-10;195,84,20,10,3 a mv.95/0/-30
+Q widens a band|Broad or narrow|30,130,180,4,2 g;100,50,40,80,20 a sz.4/2.6/1 sz1.2/.6/1;80,20,80,20,10 f:Wide out1.2;80,20,80,20,10 f:Narrow fade1.2
+Preamp makes room|Lowered so it won't clip|20,40,200,4,2 r;40,30,20,110,5 a mv.6/0/20 *6/28/0;160,14,60,20,10 k:-6_dB pop1.1
+Headphone shelf picks|A tuning for each pair|24,40,56,56,14 f:@ear;92,40,56,56,14 a:@ear bump.5;160,40,56,56,14 f:@ear;24,110,56,8,4 g;92,110,56,8,4 a gx.7 l;160,110,56,8,4 g;80,134,80,22,11 f:Loaded up1
+Bypass strikes through|Hearing it untouched|40,40,160,70,14 f;50,72,30,6,3 a rot0/-30/.01;78,62,40,6,3 a rot0/10/.01;116,70,40,6,3 a rot0/20/.01;150,70,36,6,3 a rot0/-20/.01;40,40,160,70,14 d fade.7;50,72,140,6,3 w gx.8 l;90,126,60,24,12 o:Off pop1
+Warmth glow|Fuller low mids|40,50,160,70,35 o pulse0/1.8;60,64,120,42,21 r pulse.2/1.8;84,74,72,22 N:Warm fade.4
+Per app tone|Games one way, music another|24,24,60,60,14 f:@pad;24,96,60,60,14 f:@note;100,50,120,6,3 g;100,122,120,6,3 g;104,38,30,18,9 a gy.4 e;180,36,34,20,10 a gy.5 e;136,104,40,24,12 o gy.7 e
+#Watchwell
+Chapters tick along|Parts of a long video|20,60,46,12,6 a;70,60,60,12,6 g;134,60,30,12,6 g;168,60,52,12,6 g;70,60,60,12,6 a gx.4/.7 l;134,60,30,12,6 a gx1.1/.5 l;60,96,120,30,10 f:Part_3 flip1.2
+Speed knob clicks|Faster through the slow bits|60,16,120,120,c f;115,28,10,40,5 a e rot.4/40/.2 rot.8/80/.2;60,144,120,22,11 f:1x out.4;60,144,120,22,11 f:1.5x fade.4 out.8;60,144,120,22,11 a:2x fade.8
+Comments slide aside|More room for the video|14,30,140,90,8 r sz.5/1.5/1.2 mv.5/36/0;162,30,64,110,8 f mv.5/90/0 out.7;170,42,48,7,3 w mv.5/90/0 out.7 *6/0/16
+Channel new dot|Something from someone you follow|40,50,60,60,c f:@user;88,46,20,20,c r pop.4;88,46,20,20,c r ring.6;120,56,90,12,6 f gx.7 l;120,78,60,10,5 d gx.8 l
+Double tap skips|Ten seconds at a time|20,20,200,120,12 f;150,20,70,120,12 W fade.3 out.6;160,66,40,28 N:+10 pop.3 out1;150,20,70,120,12 W fade.7 out1;20,146,200,8,4 g;20,146,60,8,4 r l sz.3/1.3/1/.2 sz.7/1.6/1/.2
+Loop one part|A to B, again and again|20,80,200,10,5 g;80,80,80,10,5 a;76,66,6,38,3 f;158,66,6,38,3 f;80,74,14,22,4 w run0/66/0/1.2;100,120,40,30,15 f:@redo spin0/2.4
+Ambient light spills|The room matching the video|30,20,180,120,30 a ring0/2.4 col.9/o;40,30,160,100,10 a col.9/o;60,56,50,50,c w;120,70,60,40,6 f
+`,8);
 {const o=Object.keys(CATS);LIB.sort((a,b)=>o.indexOf(a.c)-o.indexOf(b.c))}
 
 /* ---- Gallery ---- */
@@ -2771,7 +3549,7 @@ const BASE=`*{box-sizing:border-box}.box{position:relative;display:grid;place-it
 let S={q:'',app:'',cat:'All',surf:'colour',acc:'',rate:1},P={},db=null,open=null;
 try{S={...S,...JSON.parse(localStorage.getItem('hub-view')||'{}')};P=JSON.parse(localStorage.getItem('hub-picks')||'{}')}catch(e){}
 const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const by=i=>LIB.find(a=>a.i===i);
+const IDX=new Map(LIB.map(a=>[a.i,a])),by=i=>IDX.get(i);
 const cols=a=>{const c=CATS[a.c],k=S.surf==='dark'?{b:'#17151d',f:'#f2f0f7',a:'#ff5a36'}:S.surf==='light'?{b:'#ffffff',f:'#1c1b22',a:'#ff5a36'}:{...(a.k||c)};if(S.acc)k.a=S.acc;return k};
 const paint=(el,a)=>{const k=cols(a);for(const n in k)el.style.setProperty('--'+n,k[n])};
 
@@ -2873,7 +3651,7 @@ function marks(){const sn=Object.values(P).filter(p=>p.star).length;if($('sn').t
   if(open)$('dstar').textContent=P[open.i]?.star?'Starred':'Star'}
 function show(){const ty=CATS[S.cat];swapText($('tval'),ty?S.cat:'All types');$('tdot').style.background=ty?ty.b:'conic-gradient(#ff9d5c,#7cc8f5,#1fb5a8,#f1c1fa,#ff6b4a,#ffd45c,#ff9d5c)';swapText($('aval'),S.app||'Any app');[['ddt',!!ty],['dda',!!S.app]].forEach(([i,on])=>{$(i).classList.toggle('has',on);const c=$(i).querySelector('.clr');c.hidden=!on});
   const q=S.q.trim().toLowerCase();let n=0;
-  tiles.forEach(t=>{const a=by(t.dataset.i),ok=(S.cat==='All'||(S.cat==='New'?a.v===7:S.cat==='Starred'?P[a.i]?.star:a.c===S.cat))&&(!S.app||a.all||a.p.includes(S.app))&&(!q||(a.n+' '+a.u+' '+a.c+' '+a.p.join(' ')+' '+(P[a.i]?.note||'')).toLowerCase().includes(q));t.hidden=!ok;t.style.display=ok?'':'none';t.style.order=S.app?(a.all?3:a.p[0]===S.app?1:2):'';n+=ok?1:0});
+  tiles.forEach(t=>{const a=by(t.dataset.i),ok=(S.cat==='All'||(S.cat==='New'?a.v===8:S.cat==='Starred'?P[a.i]?.star:a.c===S.cat))&&(!S.app||a.all||a.p.includes(S.app))&&(!q||(a.n+' '+a.u+' '+a.c+' '+a.p.join(' ')+' '+(P[a.i]?.note||'')).toLowerCase().includes(q));t.hidden=!ok;t.style.display=ok?'':'none';t.style.order=S.app?(a.all?3:a.p[0]===S.app?1:2):'';n+=ok?1:0});
   document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.cat));
   if($('kit').dataset.a!==S.app){$('kit').dataset.a=S.app;$('kit').classList.remove('go');void $('kit').offsetWidth;$('kit').classList.add('go')}$('kit').hidden=!S.app;$('kit').textContent=S.app?S.app+' '+KIT[APPS[S.app]]:'';
   $('cs').hidden=S.cat!=='Starred'||!n;
